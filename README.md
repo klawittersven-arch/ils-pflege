@@ -283,7 +283,8 @@ Für das Ende einer Stunde: Am Beamer **https://klawittersven-arch.github.io/ils
 QR-Code und Rennen stehen auf **demselben Bildschirm** – wer später kommt oder dessen Handy ausfällt, scannt einfach (neu).
 
 - **Handy:** QR-Code scannen (oder `…/ils-pflege/quiz-rennen/` öffnen und den 4-stelligen Code eingeben), Vorname +
-  Anfangsbuchstabe des Nachnamens eingeben → am Start warten (mit den Leitfragen) → Countdown 5-4-3-2-1 → Befunde zuordnen (A–E).
+  Anfangsbuchstabe des Nachnamens eingeben (der Vorname allein reicht; gibt es ihn schon, fragt das Handy „Sind Sie das?“ –
+  „Ja“ übernimmt die vorhandene Bahn, „Nein“ bittet um den Anfangsbuchstaben) → am Start warten (mit den Leitfragen) → Countdown 5-4-3-2-1 → Befunde zuordnen (A–E).
 - **Regel:** Wer zuerst die eingestellten *richtigen Antworten hintereinander* schafft (5, 8, **10**, 12, 15 oder 20), ist im Ziel.
   **Ein Fehler → zurück auf 0**; das Handy zeigt die richtige Lösung, die Begründung und die Leitfrage („Weiter“ erst nach 3 s).
   Falsch beantwortete Befunde kommen nach 2–4 anderen Fragen wieder.
@@ -297,8 +298,9 @@ QR-Code und Rennen stehen auf **demselben Bildschirm** – wer später kommt ode
   **📊 Häufige Fehler** (anonym, für die Nachbesprechung: welcher Befund wie oft falsch und mit welchem Buchstaben verwechselt).
   ▶ Start / ⏹ Beenden / ▶ Neues Rennen (alle wieder auf 0, Namen bleiben). Name anklicken = Person herausnehmen.
   **🧹 Neue Klasse** löscht alles und erzeugt einen neuen QR-Code. Tasten: **F** Vollbild, **T** nur Top 10, **Q** QR klein/groß.
-- **Wiedereinstieg:** Neuladen am selben Handy → gleiche Bahn. Neues Handy mit gleichem Namen → übernimmt die Bahn,
-  wenn das alte Gerät seit 1 Minute still ist (vorher: „Name schon im Rennen“).
+- **Wiedereinstieg:** Neuladen am selben Handy → gleiche Bahn. Neues Handy mit gleichem Namen → Rückfrage
+  „Sind Sie das?“, „Ja“ übernimmt die Bahn mit ihrem Stand (ältere, noch zwischengespeicherte Handy-Seiten: Übernahme erst,
+  wenn das alte Gerät seit 1 Minute still ist).
 - **Datenschutz:** gespeichert werden nur „Vorname N.“ und der Spielstand, je Raum in einem eigenen Durable Object
   (`Rennen`, worker/src/rennen.js). Der Raum **löscht sich 3 Stunden nach der letzten Aktivität selbst**.
 - **Fragen:** `assets/quiz-rennen-fragen.js` (liest nur der Server). Weitere Fragensätze dort ergänzen und am Beamer

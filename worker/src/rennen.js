@@ -2,7 +2,7 @@
  *
  * Ablauf  Die Beamer-Seite (/quiz-rennen/beamer/) legt einen Raum an und zeigt QR-Code UND Rennen auf demselben
  *         Bildschirm – so kann jederzeit jemand dazukommen (scannen) oder nach einem Ausfall wieder einsteigen.
- *         Die SuS geben Vorname + Anfangsbuchstaben des Nachnamens ein und ordnen Befunde zu (A–E).
+ *         Die SuS geben ihren Vornamen (+ Anfangsbuchstaben des Nachnamens, nötig nur bei gleichem Vornamen) ein und ordnen Befunde zu (A–E).
  *         Wer zuerst <ziel> richtige HINTEREINANDER schafft, ist im Ziel. Ein Fehler → zurück auf 0.
  *         Der Server stellt die Fragen und prüft die Antworten: Die Lösung kommt erst nach der Antwort aufs Handy,
  *         und durch Neuladen lässt sich keine Frage überspringen (die aktuelle Frage bleibt dieselbe).
@@ -13,7 +13,9 @@
  *   POST /api/rennen/steuern    { raum, aktion, ziel?, an?, id? } (Bearer lk)  aktion: start | stopp | runde | ziel | zeitlimit | entfernen | loeschen
  *   GET  /api/rennen/fehler?raum=…     (Bearer lk)              → häufige Fehler je Frage (anonym, nur Summen)
  *   GET  /api/rennen/info?raum=…                                → { titel, status } (gibt es den Raum? – vor der Namenseingabe)
- *   POST /api/rennen/beitreten  { raum, vorname, initial, token? } → { token, id, name }
+ *   POST /api/rennen/beitreten  { raum, vorname, initial?, token?, rueckfrage?, bestaetigt? } → { token, id, name }
+ *                               Buchstabe freiwillig. Mit rueckfrage (neue Handy-Seite): gleicher Name → { ok: false, grund: 'name', vorhanden };
+ *                               mit bestaetigt („Ja, das bin ich“) übernimmt das Handy die vorhandene Bahn.
  *   GET  /api/rennen/ich?raum=…        (Bearer token)           → eigener Stand + aktuelle Frage (ohne Lösung)
  *   POST /api/rennen/antwort    { raum, frage, wahl }             (Bearer token) → richtig?, Lösung + Begründung, nächste Frage
  *                               { raum, frage, zeit: true }       Zeit abgelaufen (das Handy meldet es) → wie ein Fehler
@@ -113,7 +115,7 @@ function mischen(x) {
 
 export function anzeigeName(vorname, initial) {
   const v = vorname.trim().replace(/\s+/g, ' ');
-  return v.charAt(0).toLocaleUpperCase('de-DE') + v.slice(1) + ' ' + initial.toLocaleUpperCase('de-DE') + '.';
+  return v.charAt(0).toLocaleUpperCase('de-DE') + v.slice(1) + (initial ? ' ' + initial.toLocaleUpperCase('de-DE') + '.' : '');
 }
 
 const raumObjekt = (env, raum) => env.RENNEN.get(env.RENNEN.idFromName('raum:' + raum));
@@ -162,8 +164,8 @@ export async function rennenAnfrage(request, env, url, weg) {
     const vorname = String(d.vorname ?? '').trim().replace(/\s+/g, ' ');
     const initial = String(d.initial ?? '').trim().replace(/\.$/, '');
     const token = typeof d.token === 'string' && TOKEN_MUSTER.test(d.token) ? d.token : '';
-    if (!VORNAME_MUSTER.test(vorname) || !INITIAL_MUSTER.test(initial)) return ungueltig();
-    return mitStatus(await r.beitreten(vorname, initial, token));
+    if (!VORNAME_MUSTER.test(vorname) || (initial && !INITIAL_MUSTER.test(initial))) return ungueltig();
+    return mitStatus(await r.beitreten(vorname, initial, token, d.rueckfrage === true, d.bestaetigt === true));
   }
 
   const schluessel = bearer(request);
@@ -356,7 +358,7 @@ export class Rennen extends DurableObject {
     return { ok: true, raum: this.r.raum, titel: s.titel, status: this.r.status, ziel: this.r.ziel };
   }
 
-  async beitreten(vorname, initial, token) {
+  async beitreten(vorname, initial, token, rueckfrage = false, bestaetigt = false) {
     const r = await this.laden();
     if (!r) return { ok: false, grund: 'kein-raum' };
     const jetzt = Date.now();
@@ -365,8 +367,10 @@ export class Rennen extends DurableObject {
     const schl = normName(vorname) + '|' + normName(initial);
     const gleich = Object.values(r.spieler).find((p) => p.schl === schl);
     if (gleich) {
-      // gleicher Name: neues Handy derselben Person (Akku leer, anderer Browser) – oder jemand anderes mit gleichem Namen
-      if (jetzt - gleich.zuletzt < UEBERNAHME_MS) return { ok: false, grund: 'name-belegt' };
+      // gleicher Name: neues Handy derselben Person (Akku leer, anderer Browser) – oder jemand anderes mit gleichem Namen.
+      // Neue Handy-Seite: erst fragen „Sind Sie das?“ – Ja → Bahn übernehmen, Nein → Anfangsbuchstaben ergänzen.
+      if (rueckfrage && !bestaetigt) return { ok: false, grund: 'name', vorhanden: gleich.name };
+      if (!rueckfrage && jetzt - gleich.zuletzt < UEBERNAHME_MS) return { ok: false, grund: 'name-belegt' };
       gleich.token = zufall(24, TOKEN_ZEICHEN);
       gleich.zuletzt = jetzt;
       await this.sichern();

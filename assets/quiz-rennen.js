@@ -214,14 +214,29 @@
       const v = vorname.value.trim().replace(/\s+/g, ' ');
       const i = initial.value.trim().replace(/\.$/, '');
       if (!VORNAME_MUSTER.test(v)) return fehler('Bitte geben Sie Ihren Vornamen ein (nur Buchstaben).');
-      if (!INITIAL_MUSTER.test(i)) return fehler('Bitte geben Sie den ersten Buchstaben Ihres Nachnamens ein.');
+      if (i && !INITIAL_MUSTER.test(i)) return fehler('Beim Nachnamen bitte nur den ersten Buchstaben eingeben.');
       knopf.disabled = true;
       wachBleiben();
+      fb.classList.remove('show');
+      const alteFrage = document.querySelector('.qz-namensfrage');
+      if (alteFrage) alteFrage.remove();
       let r;
-      try { r = await api('/api/rennen/beitreten', { raum, vorname: v, initial: i }); } catch (e) { return fehler('Keine Verbindung. Bitte nochmal versuchen.'); }
+      try { r = await api('/api/rennen/beitreten', { raum, vorname: v, initial: i, rueckfrage: true, bestaetigt: ev.bestaetigt === true }); } catch (e) { return fehler('Keine Verbindung. Bitte nochmal versuchen.'); }
       if (!r.d.ok) {
         if (r.d.grund === 'kein-raum') return weg();
-        if (r.d.grund === 'name-belegt') return fehler(`„${v} ${i.toUpperCase()}.“ ist schon im Rennen. Wenn Sie das nicht sind: Schreiben Sie Ihren Vornamen etwas anders (z. B. „${v}2“).`);
+        if (r.d.grund === 'name') {
+          // Den Namen gibt es schon: dieselbe Person (anderes Handy, anderer Browser) – oder jemand anderes?
+          knopf.disabled = false;
+          const frage = el('div', { class: 'qz-namensfrage' },
+            el('p', {}, `„${r.d.vorhanden || v}“ ist schon im Rennen. Sind Sie das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?`),
+            el('button', { type: 'button', class: 'btn block', id: 'qz-ja', onclick: () => { frage.remove(); los({ preventDefault() {}, bestaetigt: true }); } }, 'Ja, das bin ich'),
+            el('button', { type: 'button', class: 'btn block secondary', id: 'qz-nein', onclick: () => {
+              frage.remove(); fehler('Dann ergänzen Sie bitte den ersten Buchstaben Ihres Nachnamens.'); initial.focus();
+            } }, 'Nein, ich bin jemand anderes'));
+          knopf.before(frage);
+          return;
+        }
+        if (r.d.grund === 'name-belegt') return fehler(`„${v}${i ? ' ' + i.toUpperCase() + '.' : ''}“ ist schon im Rennen. Wenn Sie das nicht sind: Ergänzen Sie den ersten Buchstaben Ihres Nachnamens.`);
         if (r.d.grund === 'voll') return fehler('Das Rennen ist voll (höchstens 60 Personen).');
         return fehler('Bitte nur Buchstaben eingeben.');
       }

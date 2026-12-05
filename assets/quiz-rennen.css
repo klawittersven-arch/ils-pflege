@@ -154,3 +154,7 @@ main.qz { max-width: 560px; padding: 12px 14px 48px; }
 .k-A { --farbe: #1f6fb2; } .k-B { --farbe: #138a8a; } .k-C { --farbe: #c0392b; } .k-D { --farbe: #7a5bb5; } .k-E { --farbe: #3b7d23; }
 .qz-l, .qz-buchstabe { background: var(--farbe, #1f3a5f); }
 .qz-knoepfe.nach-fehler .qz-knopf:not(.falsch):not(.loesung) { display: none; }
+/* Gleicher Name schon im Rennen: „Sind Sie das?“ */
+.qz-namensfrage { margin: 12px 0; padding: 12px 14px; border: 2px solid #C55A11; border-radius: 12px; background: #FFF4EA; }
+.qz-namensfrage p { margin: 0 0 8px; font-weight: 600; }
+.qz-namensfrage .btn + .btn { margin-top: 8px; }
