@@ -609,7 +609,7 @@
     return (h ? `${h}:${String(m).padStart(2, '0')}` : String(m)) + ':' + String(s % 60).padStart(2, '0');
   };
   const uhrzeit = (ms) => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  const MEDAILLE = ['🥇', '🥈', '🥉'];
+  const MEDAILLE = ['🏆', '🥇', '🥈', '🥉', '👍'];   // Platz 1 Pokal, Platz 2–4 Medaillen, Platz 5 Daumen hoch
 
   function rennen() {
     const a = auftrag();
@@ -861,13 +861,13 @@
         const x = top[platz - 1];
         return el('div', { class: `se-stufe se-p${platz}` + (x ? '' : ' leer') },
           figur && x ? el('img', { class: 'rb-sieger-figur', src: figur.jubel.url, alt: '' }) : null,
-          el('div', { class: 'se-name' }, x ? (platz === 1 ? '🏆 ' : '') + x.s.name : ''),
+          el('div', { class: 'se-name' }, x ? MEDAILLE[platz - 1] + ' ' + x.s.name : ''),
           el('div', { class: 'se-punkte' }, x ? zeitText(x) : ''),
           el('div', { class: 'se-block' }, String(platz)));
       };
       const stufen = { 2: stufe(2), 1: stufe(1), 3: stufe(3) };
       buehne.append(stufen[2], stufen[1], stufen[3]);
-      const zeilen = top.slice(3).map((x) => el('li', {}, el('span', {}, x.s.name), el('strong', {}, zeitText(x))));
+      const zeilen = top.slice(3).map((x, i) => el('li', {}, el('span', {}, `${MEDAILLE[3 + i]} ${x.s.name}`), el('strong', {}, zeitText(x))));
       ehrung = el('div', { class: 'rb-ehrung', id: 'rb-ehrung-ebene' },
         el('div', { class: 'se-kopf' }, el('div', { class: 'se-titel' }, '🏆 Siegerehrung'),
           el('div', { class: 'se-unter' }, `ILS-Rennen „${a.titel}“ · ${klasse} · die schnellsten ${top.length}`)),

@@ -14,7 +14,7 @@
   const SET = (new URLSearchParams(location.search).get('set') || 'abcde').replace(/[^a-z0-9]/g, '') || 'abcde';
   const TAKT_MS = 1500;
   const OFFLINE_MS = 45000;
-  const MEDAILLE = ['🥇', '🥈', '🥉'];
+  const MEDAILLE = ['🏆', '🥇', '🥈', '🥉', '👍'];   // Platz 1 Pokal, Platz 2–4 Medaillen, Platz 5 Daumen hoch
   const RAUM_SCHL = 'quiz-rennen-beamer|' + SET;
   const merken = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -442,13 +442,13 @@
       const p = top[platz - 1];
       return el('div', { class: `se-stufe se-p${platz}` + (p ? '' : ' leer') },
         figur && p ? el('img', { class: 'rb-sieger-figur', src: figur.jubel.url, alt: '' }) : null,
-        el('div', { class: 'se-name' }, p ? (platz === 1 ? '🏆 ' : '') + p.name : ''),
+        el('div', { class: 'se-name' }, p ? MEDAILLE[platz - 1] + ' ' + p.name : ''),
         el('div', { class: 'se-punkte' }, p ? zeitText(p) : ''),
         el('div', { class: 'se-block' }, String(platz)));
     };
     const stufen = { 2: stufe(2), 1: stufe(1), 3: stufe(3) };
     buehne.append(stufen[2], stufen[1], stufen[3]);
-    const zeilen = top.slice(3).map((p) => el('li', {}, el('span', {}, p.name), el('strong', {}, zeitText(p))));
+    const zeilen = top.slice(3).map((p, i) => el('li', {}, el('span', {}, `${MEDAILLE[3 + i]} ${p.name}`), el('strong', {}, zeitText(p))));
     ehrung = el('div', { class: 'rb-ehrung', id: 'qz-ehrung-ebene' },
       el('div', { class: 'se-kopf' }, el('div', { class: 'se-titel' }, '🏆 Siegerehrung'),
         el('div', { class: 'se-unter' }, `${st.set.titel} · ${st.ziel} richtige hintereinander · die schnellsten ${top.length}`)),
