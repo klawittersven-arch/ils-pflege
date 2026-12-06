@@ -227,6 +227,18 @@ try {
   for (let i = 0; i < 5; i++) await antworten(cem, true);
   await cem.s.waitForSelector('#qz-ziel');
   pruefe((await cem.s.textContent('#qz-platz')) === 'Platz 2', 'Cem im Ziel: Platz 2');
+  // „Keine Medaille“: Namen antippen → Auswahl → ⛔; Cem rückt auf Platz 1 (🏆); nochmal → aufgehoben
+  const platzVon = (name) => beamer.evaluate((n) => { const b = [...document.querySelectorAll('.rb-bahn')].find((x) => x.querySelector('.rb-name').textContent === n); return b ? b.querySelector('.rb-platz').textContent : ''; }, name);
+  await warte(1800);
+  pruefe((await platzVon('Anna K.')) === '🏆' && (await platzVon('Cem Y.')) === '🥇', 'Beamer: Anna 🏆, Cem 🥇');
+  await beamer.evaluate(() => [...document.querySelectorAll('.rb-name')].find((x) => x.textContent === 'Anna K.').click());
+  await beamer.click('#qz-menue-medaille');
+  await warte(300);
+  pruefe((await platzVon('Anna K.')) === '⛔' && (await platzVon('Cem Y.')) === '🏆', '⛔ Keine Medaille: Anna ⛔, Cem rückt auf 🏆');
+  await beamer.evaluate(() => [...document.querySelectorAll('.rb-name')].find((x) => x.textContent === 'Anna K.').click());
+  await beamer.click('#qz-menue-medaille');
+  await warte(300);
+  pruefe((await platzVon('Anna K.')) === '🏆' && (await platzVon('Cem Y.')) === '🥇', '⛔ aufgehoben: Anna wieder 🏆');
   await anna.s.click('#qz-ueben');
   await anna.s.waitForSelector('#qz-text');
   pruefe((await anna.s.textContent('#qz-stand')).includes('Übungsmodus'), 'nach dem Ziel: weiter üben (zählt nicht mehr)');
@@ -266,6 +278,7 @@ try {
 
   console.log('Person entfernen, neue Klasse');
   await beamer.evaluate(() => [...document.querySelectorAll('.rb-name')].find((x) => x.textContent === 'Cem Y.').click());
+  await beamer.click('text=Aus dem Rennen nehmen');
   await cem.s.waitForSelector('#qz-vorname', { timeout: 8000 });
   pruefe((await cem.s.textContent('.fb.show')).includes('nicht mehr im Rennen'), 'entfernte Person sieht die Namenseingabe mit Hinweis');
   await beamer.waitForFunction(() => document.querySelectorAll('.rb-bahn').length === 2);

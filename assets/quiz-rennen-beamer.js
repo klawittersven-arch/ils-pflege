@@ -6,7 +6,7 @@
  * richtigen Antwort vor; ein Fehler setzt sie zurück auf Start (die Bahn blinkt rot). Wer zuerst <ziel> richtige
  * hintereinander schafft, ist im Ziel. ⏱ Zeitlimit (an/aus): kurze Befunde 3 s, lange gut 6 s – zu langsam = Fehler.
  * Tasten: F Vollbild, T nur Top 10, Q QR-Code klein/groß, Esc zurück.
- * Name anklicken = Person aus dem Rennen nehmen (z. B. Name falsch geschrieben). */
+ * Name anklicken = Auswahl: „⛔ Keine Medaille“ (z. B. zu früh losgelegt) oder aus dem Rennen nehmen (z. B. Name falsch geschrieben). */
 (() => {
   'use strict';
   const el = ILS.el;
@@ -28,6 +28,31 @@
   };
 
   let raum = '';
+  // „Keine Medaille“ (⛔): je Raum in diesem Browser gemerkt; „Neue Klasse“ = neuer Raum = alles aufgehoben
+  const ohneMedaille = () => { try { return JSON.parse(merken.get('quiz-rennen-ohne-medaille|' + raum) || '{}') || {}; } catch (e) { return {}; } };
+  function medailleSetzen(id, an) {
+    const ohne = ohneMedaille();
+    if (an) ohne[id] = Date.now(); else delete ohne[id];
+    merken.set('quiz-rennen-ohne-medaille|' + raum, JSON.stringify(ohne));
+  }
+  // kleine Auswahl beim Antippen eines Namens
+  function namenMenue(id) {
+    const p = stand && stand.spieler.find((x) => x.id === id);
+    if (!p) return;
+    const schon = !!ohneMedaille()[id];
+    const zu = () => box.remove();
+    const box = el('div', { class: 'qz-menue', role: 'dialog', 'aria-modal': 'true',
+      style: 'position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)',
+      onclick: (ev) => { if (ev.target === box) zu(); } },
+      el('div', { style: 'background:#fff;color:#1A1A1A;border-radius:16px;padding:22px 26px;max-width:560px;display:grid;gap:12px;font-size:20px' },
+        el('strong', { style: 'font-size:24px' }, p.name),
+        el('button', { type: 'button', class: 'btn', id: 'qz-menue-medaille', onclick: () => { zu(); medailleSetzen(id, !schon); if (stand) aktualisieren(); } },
+          schon ? 'Medaille wieder erlauben' : '⛔ Keine Medaille (z. B. zu früh losgelegt)'),
+        el('button', { type: 'button', class: 'btn secondary', onclick: () => { zu(); entfernen(id); } }, 'Aus dem Rennen nehmen (z. B. Name falsch)'),
+        el('button', { type: 'button', class: 'btn secondary', onclick: zu }, 'Abbrechen')));
+    ov.append(box);
+    box.querySelector('#qz-menue-medaille').focus();
+  }
   let lk = '';
   let stand = null;
   let versatz = 0;
@@ -229,7 +254,8 @@
     }
 
     const liste = st.spieler;
-    const zielListe = liste.filter((p) => p.imZiel);
+    const ohne = ohneMedaille();
+    const zielListe = liste.filter((p) => p.imZiel && !ohne[p.id]);
     if (bekannteZiele && st.status === 'laeuft') zielListe.forEach((p, i) => { if (!bekannteZiele.has(p.id)) einlauf(p, i + 1); });
     bekannteZiele = new Set(zielListe.map((p) => p.id));
 
@@ -249,7 +275,7 @@
       let b = bahnen.get(p.id);
       if (!b) {
         b = { platz: el('span', { class: 'rb-platz' }),
-          name: el('span', { class: 'rb-name', title: 'Anklicken: aus dem Rennen nehmen', onclick: () => entfernen(p.id) }, p.name),
+          name: el('span', { class: 'rb-name', title: 'Anklicken: keine Medaille oder aus dem Rennen nehmen', onclick: () => namenMenue(p.id) }, p.name),
           linien: el('div'), fuellung: el('div', { class: 'rb-fuellung' }), rekord: el('i', { class: 'qz-rekord' }),
           figur: el('span', { class: 'rb-figur' + (figur ? ' rb-sprite' : '') }), status: el('span', { class: 'rb-status' }),
           fehler: p.fehler, zeit: p.zeit, sturzBis: 0, sturzText: '' };
@@ -298,9 +324,10 @@
         b.figur.textContent = p.imZiel ? '🏁' : '🏃';
         b.figur.classList.toggle('laeuft', !p.imZiel);
       }
-      b.platz.textContent = platz ? (MEDAILLE[platz - 1] || `${platz}.`) : `${idx + 1}.`;
+      b.platz.textContent = platz ? (MEDAILLE[platz - 1] || `${platz}.`) : ohne[p.id] ? '⛔' : `${idx + 1}.`;
       let text;
-      if (p.imZiel) text = `Platz ${platz} · ${dauer(p.imZiel - st.start)}`;
+      if (p.imZiel && ohne[p.id]) text = `im Ziel · keine Medaille · ${dauer(p.imZiel - st.start)}`;
+      else if (p.imZiel) text = `Platz ${platz} · ${dauer(p.imZiel - st.start)}`;
       else if (offline) text = '📴 offline';
       else if (st.status === 'warten') text = 'bereit';
       else if (b.sturzBis > Date.now()) text = b.sturzText;
@@ -434,7 +461,8 @@
   function siegerehrung() {
     if (!stand || ehrung) return;
     const st = stand;
-    const top = st.spieler.filter((p) => p.imZiel).slice(0, 5);
+    const ohne = ohneMedaille();
+    const top = st.spieler.filter((p) => p.imZiel && !ohne[p.id]).slice(0, 5);
     if (!top.length) return;
     const zeitText = (p) => `nach ${dauer(p.imZiel - st.start)}`;
     const buehne = el('div', { class: 'se-treppchen' });

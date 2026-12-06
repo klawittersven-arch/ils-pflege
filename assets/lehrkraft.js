@@ -621,6 +621,17 @@
     const serverJetzt = () => Date.now() + versatz;
     const startSchl = () => `ils-rennen-start|${a.id}|${klasse}`;
     const start = () => Number(merken.get(startSchl())) || 0;
+    // „Keine Medaille“ (⛔): Namen auf der Bahn antippen (z. B. zu früh losgelegt) – bekommt keinen Platz, die anderen rücken nach.
+    const ohneSchl = () => `ils-rennen-ohne-medaille|${a.id}|${klasse}`;
+    const ohneMedaille = () => { try { return JSON.parse(merken.get(ohneSchl()) || '{}') || {}; } catch (e) { return {}; } };
+    function medailleUmschalten(sid, name) {
+      const ohne = ohneMedaille();
+      const schon = !!ohne[sid];
+      if (!window.confirm(schon ? `${name} darf wieder eine Medaille bekommen?` : `${name} bekommt keine Medaille (⛔)?`)) return;
+      if (schon) delete ohne[sid]; else ohne[sid] = Date.now();
+      merken.set(ohneSchl(), JSON.stringify(ohne));
+      aktualisieren();
+    }
     const ov = el('div', { class: 'se-overlay rennen', id: 'rennen-overlay', tabindex: '-1' });
     // Pixel-Krankenschwester aus „Diabetes Run!“ (assets/schwester.js); ohne sie läuft ein Emoji
     const figur = window.ILSSchwester ? { lauf: ILSSchwester.lauf(), jubel: ILSSchwester.jubel() } : null;
@@ -770,7 +781,8 @@
       if (!teile2.strecke || !teile2.strecke.isConnected) return;
       const st = start();
       const liste = stand.schueler.filter((s) => s.klasse === klasse).map((s) => ({ s, ...lage(s) }));
-      const imRennen = (x) => !!x.ziel && (!st || x.ziel >= st);
+      const ohne = ohneMedaille();
+      const imRennen = (x) => !!x.ziel && (!st || x.ziel >= st) && !ohne[x.s.sid];
       liste.sort((x, y) => (imRennen(y) - imRennen(x)) || (imRennen(x) && imRennen(y) ? x.ziel - y.ziel : 0)
         || (!!y.ziel - !!x.ziel) || (y.wert - x.wert) || x.s.name.localeCompare(y.s.name, 'de'));
       zielListe = liste.filter(imRennen);
@@ -798,7 +810,10 @@
       liste.forEach((x, idx) => {
         let b = bahnen.get(x.s.sid);
         if (!b) {
-          b = { platz: el('span', { class: 'rb-platz' }), name: el('span', { class: 'rb-name' }, x.s.name), fuellung: el('div', { class: 'rb-fuellung' }),
+          const sid = x.s.sid, nameText = x.s.name;
+          b = { platz: el('span', { class: 'rb-platz' }),
+            name: el('span', { class: 'rb-name', title: 'Antippen: keine Medaille (⛔) – nochmal antippen hebt es auf', style: 'cursor:pointer', onclick: () => medailleUmschalten(sid, nameText) }, x.s.name),
+            fuellung: el('div', { class: 'rb-fuellung' }),
             figur: el('span', { class: 'rb-figur' + (figur ? ' rb-sprite' : '') }), status: el('span', { class: 'rb-status' }) };
           b.el = el('div', { class: 'rb-raster rb-bahn', 'data-sid': x.s.sid }, b.platz, b.name,
             el('div', { class: 'rb-spur' }, a.schritte.map((_, i) => el('i', { class: 'rb-linie', style: `left:${((i + 1) / n) * 100}%` })), b.fuellung, b.figur),
@@ -828,8 +843,8 @@
           b.figur.textContent = x.ziel ? '🏁' : '🏃';
           b.figur.classList.toggle('laeuft', !x.ziel);   // 🏃 schaut nach links – gespiegelt läuft sie Richtung Ziel
         }
-        b.platz.textContent = platz ? (MEDAILLE[platz - 1] || `${platz}.`) : x.ziel ? '✓' : `${idx + 1}.`;
-        b.status.textContent = platz ? `Platz ${platz} · ${st ? dauer(x.ziel - st) : uhrzeit(x.ziel) + ' Uhr'}` : x.ziel ? 'schon vorher fertig' : x.status;
+        b.platz.textContent = platz ? (MEDAILLE[platz - 1] || `${platz}.`) : ohne[x.s.sid] ? '⛔' : x.ziel ? '✓' : `${idx + 1}.`;
+        b.status.textContent = platz ? `Platz ${platz} · ${st ? dauer(x.ziel - st) : uhrzeit(x.ziel) + ' Uhr'}` : ohne[x.s.sid] ? (x.ziel ? 'im Ziel · keine Medaille' : `${x.status} · keine Medaille`) : x.ziel ? 'schon vorher fertig' : x.status;
       });
       for (const [sid, b] of bahnen) if (!liste.some((x) => x.s.sid === sid)) { b.el.remove(); bahnen.delete(sid); }
       // Zieleinlauf-Liste rechts
