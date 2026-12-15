@@ -344,7 +344,7 @@
         const e = liste[platz - 1];
         return el('div', { class: `se-stufe se-p${platz}` + (e ? '' : ' leer') },
           wappen(e, 'se-wappen'),
-          el('div', { class: 'se-name' }, e ? (platz === 1 ? '🏆 ' : '') + e.name : ''),
+          el('div', { class: 'se-name' }, e ? ['🥇', '🥈', '🥉'][platz - 1] + ' ' + e.name : ''),
           el('div', { class: 'se-punkte' }, e ? `${e.punkte} Punkte` : ''),
           el('div', { class: 'se-block' }, String(platz)));
       };
@@ -609,7 +609,7 @@
     return (h ? `${h}:${String(m).padStart(2, '0')}` : String(m)) + ':' + String(s % 60).padStart(2, '0');
   };
   const uhrzeit = (ms) => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  const MEDAILLE = ['🏆', '🥇', '🥈', '🥉', '👍'];   // Platz 1 Pokal, Platz 2–4 Medaillen, Platz 5 Daumen hoch
+  const MEDAILLE = ['🥇', '🥈', '🥉', '👍'];   // Platz 1–3 Gold/Silber/Bronze, Platz 4 Daumen hoch, danach keins
 
   function rennen() {
     const a = auftrag();
@@ -882,7 +882,7 @@
       };
       const stufen = { 2: stufe(2), 1: stufe(1), 3: stufe(3) };
       buehne.append(stufen[2], stufen[1], stufen[3]);
-      const zeilen = top.slice(3).map((x, i) => el('li', {}, el('span', {}, `${MEDAILLE[3 + i]} ${x.s.name}`), el('strong', {}, zeitText(x))));
+      const zeilen = top.slice(3).map((x, i) => el('li', {}, el('span', {}, `${MEDAILLE[3 + i] || `${4 + i}.`} ${x.s.name}`), el('strong', {}, zeitText(x))));
       ehrung = el('div', { class: 'rb-ehrung', id: 'rb-ehrung-ebene' },
         el('div', { class: 'se-kopf' }, el('div', { class: 'se-titel' }, '🏆 Siegerehrung'),
           el('div', { class: 'se-unter' }, `ILS-Rennen „${a.titel}“ · ${klasse} · die schnellsten ${top.length}`)),
