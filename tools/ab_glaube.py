@@ -193,7 +193,7 @@ def build():
                         "Begründen Sie mit einem Beispiel aus seinem Alltag. (Keine Religion? Was gibt ihm Trost und Kraft?)", after=40, keep=True)
               + d.p_xml("Schreiben Sie 2–3 Sätze. Danach vergleichen Sie am Handy mit der Musterantwort.", size=9, color="404040", after=0, keep=True))
     d.add(d.table_xml([d.cell(kasten, TABLE_W, "FFF4E8")], [TABLE_W], "B4572A", 8, cant_split=True))
-    d.add(schreiblinien(d, 6))
+    d.add(schreiblinien(d, 20))
 
     # ================================================================ Abschluss
     d.h2("Abschluss", before=160)
