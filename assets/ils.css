@@ -185,6 +185,7 @@ footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 3
   padding: 10px 14px; margin: 14px 0; font-size: 15px;
 }
 .konto-leiste.hint { background: var(--hint-soft); border-color: #e9d48a; color: #4d3a00; }
+.konto-leiste.vorschau { background: var(--hint-soft); border-color: #e9d48a; color: #4d3a00; }
 .linkbtn {
   font: inherit; font-size: 15px; background: none; border: 0; padding: 6px 0; min-height: 36px;
   color: var(--accent); text-decoration: underline; cursor: pointer;

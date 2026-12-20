@@ -43,8 +43,10 @@ const ILSLern = (() => {
 
   /* ---------- Hilfen ---------- */
   const speicher = {
-    lesen(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    schreiben(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privat */ } }
+    // in der Vorschau für Lehrkräfte (?vorschau) nur in diesem Browser-Tab
+    ort() { return K.vorschau ? sessionStorage : localStorage; },
+    lesen(k) { try { return JSON.parse(this.ort().getItem(k)); } catch (e) { return null; } },
+    schreiben(k, v) { try { if (v == null) this.ort().removeItem(k); else this.ort().setItem(k, JSON.stringify(v)); } catch (e) { /* privat */ } }
   };
   const ohneTags = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
   const woerter = (...teile) => teile.flat().map(ohneTags).join(' ').split(/\s+/).filter(Boolean).length;

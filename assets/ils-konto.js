@@ -14,7 +14,19 @@
 const ILSKonto = (() => {
   'use strict';
   const el = ILS.el;
-  const SERVER = String(window.ILS_SERVER || '').replace(/\/+$/, '');
+  /* ---------- Vorschau für Lehrkräfte ----------
+     Mit „?vorschau“ in der Adresse läuft ein ILS-Auftrag ohne Anmeldung und ohne Server: Nichts wird übertragen,
+     Fortschritt und Zwischenstand stehen nur in diesem Browser-Tab (sessionStorage) und sind beim Schließen weg.
+     Der Modus gilt für alle ILS-Seiten in diesem Tab, bis „Vorschau beenden“ getippt wird. Wer einen QR-Code scannt,
+     öffnet einen neuen Tab ohne „?vorschau“ – für die SuS ändert sich nichts. */
+  const VORSCHAU = (() => {
+    try {
+      if (/[?&]vorschau\b/.test(location.search)) sessionStorage.setItem('ils-vorschau', '1');
+      return sessionStorage.getItem('ils-vorschau') === '1';
+    } catch (e) { return false; }
+  })();
+  const SERVER = VORSCHAU ? '' : String(window.ILS_SERVER || '').replace(/\/+$/, '');
+  const SPEICHER = (() => { try { return VORSCHAU ? sessionStorage : localStorage; } catch (e) { return null; } })();
   const WURZEL = new URL('..', document.currentScript.src).href;
 
   /* ---------- Neue Fassung? Dann einmal neu laden ----------
@@ -42,9 +54,9 @@ const ILSKonto = (() => {
   const SCHL = { konto: 'ils-konto', offen: 'ils-konto-offen', stand: 'ils-konto-stand', klasse: 'ils-konto-klasse', statistik: 'ils-statistik' };
 
   /* ---------- Speicher auf dem Gerät ---------- */
-  const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lesen = (k) => { try { return JSON.parse(SPEICHER.getItem(k)); } catch (e) { return null; } };
   const schreiben = (k, v) => {
-    try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privater Modus */ }
+    try { if (v == null) SPEICHER.removeItem(k); else SPEICHER.setItem(k, JSON.stringify(v)); } catch (e) { /* privater Modus */ }
   };
 
   const auftrag = (id) => (window.ILS_AUFTRAEGE || []).find((a) => a.id === id) || null;
@@ -207,7 +219,7 @@ const ILSKonto = (() => {
       ok: ['ok', '✓ Bei Ihrer Lehrkraft eingetragen.'],
       'nicht-angemeldet': ['hint', '⚠️ Sie sind nicht angemeldet. Ihr Ergebnis ist auf diesem Gerät gespeichert. Melden Sie sich oben an – dann wird es übertragen.'],
       offline: ['hint', '📶 Noch nicht übertragen (keine Verbindung). Das wird automatisch nachgeholt, sobald Sie wieder online sind und eine ILS-Seite öffnen.'],
-      'ohne-server': ['hint', '']
+      'ohne-server': ['hint', VORSCHAU ? '👁 Vorschau: Das Ergebnis wird nicht eingetragen.' : '']
     };
     const [art, text] = texte[erg] || texte.offline;
     zeile.className = 'meldung ' + art + (text ? '' : ' hidden');
@@ -216,6 +228,16 @@ const ILSKonto = (() => {
   function meldungenAktualisieren(erg) { meldungsZeilen.forEach((z) => meldungZeigen(z, erg)); }
 
   /* ---------- Anmeldung ---------- */
+  function vorschauLeiste() {
+    const ende = () => {
+      try { sessionStorage.clear(); } catch (e) { /* egal */ }
+      location.href = location.pathname;
+    };
+    return el('div', { class: 'konto-leiste vorschau' },
+      el('span', {}, '👁 ', el('strong', {}, 'Vorschau für Lehrkräfte'), ' – ohne Anmeldung. Nichts wird gespeichert oder übertragen.'),
+      el('button', { type: 'button', class: 'linkbtn', onclick: ende }, 'Vorschau beenden'));
+  }
+
   function bereich(mount, onBereit) {
     const box = el('div', { class: 'konto' });
     mount.append(box);
@@ -225,7 +247,7 @@ const ILSKonto = (() => {
 
     function zeigen(hinweis) {
       box.innerHTML = '';
-      if (!SERVER) { bereit(); return; }
+      if (!SERVER) { if (VORSCHAU) box.append(vorschauLeiste()); bereit(); return; }
       const k = konto();
       if (k) {
         box.append(el('div', { class: 'konto-leiste' },
@@ -520,6 +542,6 @@ const ILSKonto = (() => {
 
   return {
     uebersicht, uebung, abschluss, konto, melden, nachreichen, standHolen, bekannterStand,
-    bereich, rahmen, auftrag, link, datum, weiterKnopf, werIst, meldungsZeile, api, live, statistik
+    bereich, rahmen, auftrag, link, datum, weiterKnopf, werIst, meldungsZeile, api, live, statistik, vorschau: VORSCHAU
   };
 })();

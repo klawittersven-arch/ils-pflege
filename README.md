@@ -188,6 +188,15 @@ Aufgabentypen: `wahl`, `rf` (mit Begründung), `mehrfach`, `reihe`, `sortieren` 
 Uhrzeit“ = „Uhrzeit und Datum“). Bild: `auch: ["nagel"]` an einem Ziel für weitere Stellen, die ebenfalls richtig sind.
 Zahl: Es zählt die letzte Zahl der Eingabe („125 - 90 = 35“ → 35).
 
+### Vorschau für Lehrkräfte (`?vorschau`, seit 20.12.2026)
+
+Jede ILS-Seite lässt sich ohne Anmeldung ansehen und durchspielen, so wie die SuS sie sehen – z. B.
+`https://klawittersven-arch.github.io/ils-pflege/glaube/?vorschau`. Dann wird **nichts** an den Server geschickt und
+nichts dauerhaft gespeichert: Fortschritt und Zwischenstand stehen nur in diesem Browser-Tab (sessionStorage) und sind
+beim Schließen weg. Oben steht eine gelbe Leiste „Vorschau für Lehrkräfte“ mit „Vorschau beenden“. Der Modus gilt im
+selben Tab auch für die weiteren Seiten (Übungen, Abschlussquiz). Wer einen QR-Code scannt, öffnet einen neuen Tab
+ohne `?vorschau` – für die SuS ändert sich nichts. Die Lehrkraft-Tabelle zeigt in der Vorschau nichts an.
+
 ### Glauben einschätzen (ETH, Dezember 2026)
 
 ```
