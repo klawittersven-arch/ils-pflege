@@ -273,7 +273,7 @@ export default {
       if (weg.startsWith('/api/rennen/')) return await rennenAnfrage(request, env, url, weg);
 
       if (weg === '/' && methode === 'GET') {
-        return antwort({ dienst: 'ILS Pflege – Fortschritt', ok: true, passwortGesetzt: !!env.LEHRKRAFT_PASSWORT });
+        return antwort({ dienst: 'ILS Pflege – Fortschritt', ok: true, passwortGesetzt: !!env.LEHRKRAFT_PASSWORT, auftraege: AUFTRAEGE.map((a) => a.id) });
       }
 
       /* ----- SuS ----- */

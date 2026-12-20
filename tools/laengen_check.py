@@ -25,7 +25,7 @@ def ohne(s):
 
 def faelle(modul):
     for pool in POOLS:
-        for i, a in enumerate(getattr(modul, pool), 1):
+        for i, a in enumerate(getattr(modul, pool, []), 1):
             ort = f"{pool} #{i}"
             if a["typ"] == "wahl":
                 yield ort, "wahl", ohne(a["frage"]), [ohne(o) for o in a["optionen"]], [a["richtig"]]

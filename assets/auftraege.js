@@ -44,6 +44,19 @@
     ]
   },
   {
+    id: 'glaube',
+    titel: 'Glauben einschätzen – Ressource oder Belastung? (TEAM)',
+    kurz: 'Glaube',
+    pfad: 'glaube/',
+    betreff: 'ILS Glaube',
+    schritte: [
+      { id: '1', titel: 'Übung 1: Die TEAM-Fragen', kurz: 'Ü1', pfad: 'glaube/1/' },
+      { id: '2', titel: 'Übung 2: Glauben einschätzen', kurz: 'Ü2', pfad: 'glaube/2/' },
+      { id: '3', titel: 'Übung 3: ZP-Training', kurz: 'Ü3', pfad: 'glaube/3/' },
+      { id: 'quiz', titel: 'Abschlussquiz', kurz: 'Quiz', pfad: 'glaube/abschluss/', abschluss: true }
+    ]
+  },
+  {
     id: 'probe',
     titel: 'Probe-Auftrag (zum Testen)',
     kurz: 'Probe',

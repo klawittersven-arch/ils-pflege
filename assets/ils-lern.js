@@ -12,6 +12,7 @@
      abschluss: false,      // true = Abschlussquiz (erst nach allen Übungen)
      pool: [ …Aufgaben… ],
      schreiben: { auftrag, ort, minSek, punkte: [...], muster: [...], hinweis }   // optional: Examens-Training mit Musterantwort und Checkliste
+                // optional auch name ('Examens-Training'), imPruefung ('im Examen'), aufPruefung ('auf das Examen') – z. B. für ein ZP-Training
    })
 
    Aufgabentypen (Feld typ) – alle mit frage (HTML), erklaerung, optional thema, gruppe, fest, bild:
@@ -644,8 +645,8 @@ const ILSLern = (() => {
     function schreibenZeigen() {
       const sch = cfg.schreiben;
       if (!S.schreibenAb) { S.schreibenAb = Date.now(); sichern(); }
-      const karte = titelKarte('✍️ Examens-Training',
-        el('p', {}, 'Die Aufgaben am Handy sind geschafft. Jetzt üben Sie das, was im Examen verlangt wird: eine Antwort ', el('strong', {}, 'selbst schreiben'), '.'),
+      const karte = titelKarte('✍️ ' + (sch.name || 'Examens-Training'),
+        el('p', {}, `Die Aufgaben am Handy sind geschafft. Jetzt üben Sie das, was ${sch.imPruefung || 'im Examen'} verlangt wird: eine Antwort `, el('strong', {}, 'selbst schreiben'), '.'),
         el('div', { class: 'lern-auftrag', html: sch.auftrag }),
         el('p', {}, 'Schreiben Sie Ihre Antwort ', el('strong', {}, sch.ort || 'in den Kasten „Examens-Training“ auf dem Arbeitsblatt'), '. Danach vergleichen Sie hier mit dem Erwartungshorizont.'));
       const anzeige = el('div', { class: 'countdown small' });
@@ -682,7 +683,7 @@ const ILSLern = (() => {
       const karte = titelKarte('✍️ Vergleichen Sie mit dem Erwartungshorizont',
         el('div', { class: 'lern-auftrag small', html: sch.auftrag }),
         sch.muster ? el('div', { class: 'musterantwort' },
-          el('div', { class: 'muster-titel' }, '📝 Musterantwort – so hätte eine sehr gute Antwort im Examen ausgesehen'),
+          el('div', { class: 'muster-titel' }, `📝 Musterantwort – so hätte eine sehr gute Antwort ${sch.imPruefung || 'im Examen'} ausgesehen`),
           el('div', { class: 'muster-text', html: musterHtml(sch.muster) })) : null,
         el('p', {}, sch.muster ? 'Vergleichen Sie Ihre Antwort damit und haken Sie ehrlich ab, was Sie (sinngemäß) aufgeschrieben haben. Was fehlt, ergänzen Sie in einer anderen Farbe.'
           : 'Haken Sie ehrlich ab, was Sie (sinngemäß) aufgeschrieben haben. Was fehlt, ergänzen Sie in einer anderen Farbe.'),
@@ -703,13 +704,14 @@ const ILSLern = (() => {
 
     function fertigZeigen() {
       const betreff = (a && a.betreff) || 'ILS';
+      const sch = cfg.schreiben || {};
       const karte = el('div', { class: 'card lern-fertig' },
         el('div', { class: 'geschafft' }, cfg.abschluss ? '🎉 Geschafft! Ihr ILS-Auftrag ist abgeschlossen.' : '✓ Übung geschafft!'),
         el('p', {}, `${S.fehlerfrei} von ${S.ziehung.length} Aufgaben ohne Fehler` + (S.neustarts ? ` · Neustarts: ${S.neustarts}` : '') + '.'));
       if (S.selbstMax) {
         karte.append(el('div', { class: 'card selbst' },
-          el('p', {}, el('strong', {}, `Examens-Training: Sie haben ${S.selbst} von ${S.selbstMax} Punkten genannt.`)),
-          el('p', { class: 'small' }, 'Diese Selbstkontrolle prüft niemand nach – Sie sind selbst dafür verantwortlich, sich gut auf das Examen vorzubereiten. Nutzen Sie die Chance!'),
+          el('p', {}, el('strong', {}, `${sch.name || 'Examens-Training'}: Sie haben ${S.selbst} von ${S.selbstMax} Punkten genannt.`)),
+          el('p', { class: 'small' }, `Diese Selbstkontrolle prüft niemand nach – Sie sind selbst dafür verantwortlich, sich gut ${sch.aufPruefung || 'auf das Examen'} vorzubereiten. Nutzen Sie die Chance!`),
           el('p', { class: 'small' }, 'Sie möchten eine Rückmeldung von Ihrer Lehrkraft? Schicken Sie Ihre Antwort (Foto oder abgetippt) per E-Mail an ',
             el('a', { href: `mailto:${MAIL}?subject=${encodeURIComponent(betreff)}` }, MAIL), ` – Betreff: „${betreff}“.`)));
       }

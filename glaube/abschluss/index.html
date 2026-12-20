@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abschlussquiz: Glauben einschätzen</title>
+<link rel="stylesheet" href="../../assets/ils.css?v=v202612201730">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Abschluss</div><h1>Abschlussquiz: Glauben einschätzen</h1></div></header>
+<main>
+<div id="app"></div>
+<footer>Karoline-Breitinger-Schule · ILS-Auftrag · 3BFP2</footer>
+</main>
+<script src="../../assets/ils.js?v=v202612201730"></script>
+<script src="../../assets/ils-server.js?v=v202612201730"></script>
+<script src="../../assets/auftraege.js?v=v202612201730"></script>
+<script src="../../assets/ils-konto.js?v=v202612201730"></script>
+<script src="../../assets/ils-lern.js?v=v202612201730"></script>
+<script>
+const POOL = [
+ {
+  "typ": "wahl",
+  "gruppe": "h1",
+  "frage": "Frau Hoffmann: „Sonntags höre ich den Gottesdienst im Radio. Danach geht es mir gut.“ Was passt?",
+  "optionen": [
+   "Ressource · T",
+   "Belastung · A",
+   "Belastung · E",
+   "Belastung · M"
+  ],
+  "richtig": 0,
+  "erklaerung": "Der Gottesdienst gibt ihr Trost und Kraft → Ressource (T)."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "h2",
+  "frage": "Frau Hoffmann: „Ich habe Angst vor dem Sterben. Gott wird mich für meine Sünden bestrafen.“ Was passt?",
+  "optionen": [
+   "Ressource · T",
+   "Belastung · A",
+   "Belastung · E",
+   "Belastung · M"
+  ],
+  "richtig": 1,
+  "erklaerung": "Der Glaube macht ihr Angst und Schuldgefühle → Belastung (A)."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "h3",
+  "frage": "Frau Hoffmann: „Meine Herztabletten nehme ich nicht mehr. Gott holt mich, wann er will.“ Was passt?",
+  "optionen": [
+   "Ressource · T",
+   "Belastung · A",
+   "Belastung · E",
+   "Belastung · M"
+  ],
+  "richtig": 3,
+  "erklaerung": "Der Glaube hält sie von der Behandlung ab → Belastung (M)."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "h4",
+  "frage": "Frau Hoffmann: „Meine Nichte will, dass ich jeden Abend mit ihr in der Bibel lese. Ich bin aber so müde.“ Was passt?",
+  "optionen": [
+   "Ressource · T",
+   "Belastung · A",
+   "Belastung · E",
+   "Belastung · M"
+  ],
+  "richtig": 2,
+  "erklaerung": "Die Nichte macht Druck, Frau Hoffmann entscheidet nicht selbst → Belastung (E)."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "h3",
+  "frage": "Frau Hoffmann nimmt ihre Herztabletten nicht mehr, weil Gott sie holen soll, wann er will. Was tun Sie?",
+  "optionen": [
+   "Zuhören, ihren Glauben nicht abwerten und die Hausärztin informieren.",
+   "Ihr sagen, dass ihr Glaube falsch ist, und die Tabletten ins Essen mischen.",
+   "Nichts tun – das ist ihr Glaube, darüber spricht man in der Pflege nicht.",
+   "Sofort den Pfarrer anrufen, damit er ihr die Tabletten verordnet."
+  ],
+  "richtig": 0,
+  "erklaerung": "Gefahr für die Gesundheit: die Hausärztin informieren. Den Glauben nicht abwerten, nichts heimlich geben."
+ },
+ {
+  "typ": "luecke",
+  "frage": "Ergänzen Sie.",
+  "text": "Hilft der Glaube einem Menschen, ist er eine {{Ressource}}. Schadet er ihm, ist er eine {{Belastung}}.",
+  "extra": [
+   "Religion",
+   "Krise"
+  ],
+  "erklaerung": "Ressource = Kraftquelle, Belastung = der Glaube schadet."
+ },
+ {
+  "typ": "rf",
+  "aussage": "Ist der Glaube für Frau Hoffmann eine Ressource, können Pflegende ihr z. B. einen Besuch der Seelsorge anbieten.",
+  "richtig": true,
+  "begruendung": {
+   "optionen": [
+    "Pflegende unterstützen den Glauben, wenn er hilft – z. B. mit Seelsorge oder Ruhe zum Beten.",
+    "Seelsorge ist nur für Menschen, die bald sterben, und nicht für andere Bewohner.",
+    "Pflegende dürfen nie über Glauben sprechen, nur die Ärztin darf das tun."
+   ],
+   "richtig": 0
+  },
+  "erklaerung": "Ist der Glaube eine Ressource, unterstützen Pflegende ihn."
+ },
+ {
+  "typ": "rf",
+  "aussage": "Ist der Glaube eine Belastung, sagen Pflegende dem Menschen, dass sein Glaube falsch ist.",
+  "richtig": false,
+  "begruendung": {
+   "optionen": [
+    "Sie werten den Glauben nicht ab: zuhören, Seelsorge anbieten, bei Gefahr die Ärztin informieren.",
+    "Pflegende sagen es nur, wenn die Familie zustimmt. Sonst schweigen sie lieber dazu.",
+    "Pflegende reden nie darüber und lassen den Menschen mit seinem Glauben ganz allein."
+   ],
+   "richtig": 0
+  },
+  "erklaerung": "Nicht abwerten – zuhören, Seelsorge anbieten, bei Gefahr die Ärztin informieren."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "ohne",
+  "frage": "Herr Brenner (Mitbewohner): „Mit Kirche habe ich nichts am Hut. Aber mein Garten gibt mir Kraft.“ Was stimmt?",
+  "optionen": [
+   "Der Garten gibt ihm Trost und Kraft – das ist seine Ressource.",
+   "Ohne Glauben hat er keine Ressource – das ist klar eine Belastung.",
+   "Die TEAM-Fragen passen nicht, man kann nichts einschätzen.",
+   "Er braucht dringend einen Glauben, sonst wird er krank."
+  ],
+  "richtig": 0,
+  "erklaerung": "Auch ohne Religion gibt es Kraftquellen. Fragen Sie: „Was gibt Ihnen Trost und Kraft?“"
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "zp",
+  "frage": "In der ZP fragt die Prüferin nach den „vier Fragen“ zu Glauben als Ressource oder Belastung. Was meint sie?",
+  "optionen": [
+   "Trost, Entscheidung, Angst und Medizin",
+   "die fünf Stufen des religiösen Urteils",
+   "die drei Stadien einer Krise nach Schuchardt",
+   "die vier Bereiche der Krisenzeichen G, D, V, K"
+  ],
+  "richtig": 0,
+  "erklaerung": "„Die vier Fragen“ = TEAM. Die Prüferin sagt das Merkwort nicht."
+ }
+];
+ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "quiz", "abschluss": true, "abschnitt": "alle Abschnitte des Arbeitsblatts", "ziehen": 8, "fehlerMax": 2, "pauseSek": 30, "intro": "Neuer Fall: <strong>Frau Hoffmann</strong> (84) lebt im Pflegeheim. Sie ist evangelisch und hat eine Herzschwäche. Sie dürfen höchstens 2 Fehler machen."}, { pool: POOL }));
+</script>
+</body>
+</html>

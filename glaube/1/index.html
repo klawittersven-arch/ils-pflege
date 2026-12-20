@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Übung 1: Die TEAM-Fragen</title>
+<link rel="stylesheet" href="../../assets/ils.css?v=v202612201730">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Übung 1 von 3</div><h1>Übung 1: Die TEAM-Fragen</h1></div></header>
+<main>
+<div id="app"></div>
+<footer>Karoline-Breitinger-Schule · ILS-Auftrag · 3BFP2</footer>
+</main>
+<script src="../../assets/ils.js?v=v202612201730"></script>
+<script src="../../assets/ils-server.js?v=v202612201730"></script>
+<script src="../../assets/auftraege.js?v=v202612201730"></script>
+<script src="../../assets/ils-konto.js?v=v202612201730"></script>
+<script src="../../assets/ils-lern.js?v=v202612201730"></script>
+<script>
+const POOL = [
+ {
+  "typ": "reihe",
+  "fest": true,
+  "frage": "Das Merkwort heißt <b>TEAM</b>. Bringen Sie die vier Fragen in die richtige Reihenfolge: T – E – A – M.",
+  "schritte": [
+   "Gibt der Glaube Trost und Kraft?",
+   "Entscheidet der Mensch selbst?",
+   "Macht der Glaube Angst oder Schuldgefühle?",
+   "Passt der Glaube zur medizinischen Behandlung?"
+  ],
+  "erklaerung": "T – Trost, E – Entscheidung, A – Angst, M – Medizin. Lernen Sie die Fragen immer in dieser Reihenfolge."
+ },
+ {
+  "typ": "luecke",
+  "fest": true,
+  "frage": "Ergänzen Sie das Merkwort TEAM.",
+  "text": "T wie {{Trost}} · E wie {{Entscheidung}} · A wie {{Angst}} · M wie {{Medizin}}",
+  "extra": [
+   "Toleranz",
+   "Ehrlichkeit",
+   "Mitgefühl"
+  ],
+  "erklaerung": "TEAM = Trost, Entscheidung, Angst, Medizin."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "begriff",
+  "frage": "Der Glaube ist für einen Menschen eine <b>Ressource</b>. Was bedeutet das?",
+  "optionen": [
+   "Der Glaube hilft ihm und gibt ihm Kraft.",
+   "Der Glaube schadet ihm und macht sein Leben schwerer.",
+   "Der Mensch hat keinen Glauben und keine Religion.",
+   "Der Mensch muss seinen Glauben vor anderen verstecken."
+  ],
+  "richtig": 0,
+  "erklaerung": "Ressource = Kraftquelle: Der Glaube hilft dem Menschen. Das Gegenteil ist eine Belastung: Der Glaube schadet ihm."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "begriff",
+  "frage": "Der Glaube ist für einen Menschen eine <b>Belastung</b>. Was bedeutet das?",
+  "optionen": [
+   "Der Glaube schadet ihm oder macht sein Leben schwerer.",
+   "Der Glaube hilft ihm und gibt ihm Trost und Kraft.",
+   "Der Mensch geht nicht mehr in die Kirche oder Moschee.",
+   "Der Mensch spricht mit niemandem über seinen Glauben."
+  ],
+  "richtig": 0,
+  "erklaerung": "Belastung: Der Glaube schadet dem Menschen, z. B. weil er Angst macht oder von der Behandlung abhält."
+ },
+ {
+  "typ": "sortieren",
+  "fest": true,
+  "frage": "Brücke: Sie kennen die acht Prüffragen aus „Heilmittel oder Rauschgift?“. In welcher TEAM-Frage steckt die alte Prüffrage?",
+  "kategorien": [
+   "T – Trost",
+   "E – Entscheidung",
+   "A – Angst",
+   "M – Medizin"
+  ],
+  "elemente": [
+   {
+    "t": "Zweck – Wofür wird es genommen?",
+    "k": 0,
+    "warum": "Wofür ist der Glaube gut? Er gibt Trost und Kraft."
+   },
+   {
+    "t": "Abhängigkeit – Macht es selbstständiger oder abhängiger?",
+    "k": 1,
+    "warum": "Entscheidet der Mensch selbst – oder bestimmen andere über ihn?"
+   },
+   {
+    "t": "Nebenwirkungen – Was passiert außerdem?",
+    "k": 2,
+    "warum": "Eine schlimme „Nebenwirkung“ des Glaubens: Angst oder Schuldgefühle."
+   },
+   {
+    "t": "Wechselwirkungen – Wie verträgt es sich mit anderem?",
+    "k": 3,
+    "warum": "Verträgt sich der Glaube mit der medizinischen Behandlung?"
+   }
+  ],
+  "erklaerung": "Zweck → T, Abhängigkeit → E, Nebenwirkungen → A, Wechselwirkungen → M. Für die Prüfung reichen die vier TEAM-Fragen."
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "welche",
+  "frage": "Mit welcher TEAM-Frage prüfen Sie: Lässt ein Mensch wegen seines Glaubens ein Medikament weg?",
+  "optionen": [
+   "M – Passt er zur medizinischen Behandlung?",
+   "T – Gibt der Glaube Trost und Kraft?",
+   "E – Entscheidet der Mensch selbst?",
+   "A – Macht der Glaube Angst oder Schuld?"
+  ],
+  "richtig": 0,
+  "erklaerung": "M – Medizin: Passt der Glaube zur medizinischen Behandlung – oder hält er davon ab?"
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "welche",
+  "frage": "Mit welcher TEAM-Frage prüfen Sie: Machen die Familie oder die Gemeinde einem Menschen Druck?",
+  "optionen": [
+   "E – Entscheidet der Mensch selbst?",
+   "T – Gibt der Glaube Trost und Kraft?",
+   "A – Macht der Glaube Angst oder Schuld?",
+   "M – Passt er zur medizinischen Behandlung?"
+  ],
+  "richtig": 0,
+  "erklaerung": "E – Entscheidung: Entscheidet der Mensch selbst – oder machen andere Druck?"
+ },
+ {
+  "typ": "wahl",
+  "gruppe": "welche",
+  "frage": "Mit welcher TEAM-Frage prüfen Sie: Hat ein Mensch Angst, dass Gott ihn bestraft?",
+  "optionen": [
+   "A – Macht der Glaube Angst oder Schuld?",
+   "T – Gibt der Glaube Trost und Kraft?",
+   "E – Entscheidet der Mensch selbst?",
+   "M – Passt er zur medizinischen Behandlung?"
+  ],
+  "richtig": 0,
+  "erklaerung": "A – Angst: Macht der Glaube Angst oder Schuldgefühle?"
+ },
+ {
+  "typ": "rf",
+  "aussage": "Für die Zwischenprüfung müssen Sie alle acht alten Prüffragen auswendig können.",
+  "richtig": false,
+  "begruendung": {
+   "optionen": [
+    "Es reichen die vier TEAM-Fragen. Sie prüfen das Wichtigste und sind leichter zu lernen.",
+    "Es reichen zwei Fragen, nämlich „Dosis“ und „Reinheit“, denn darum geht es beim Glauben.",
+    "Man braucht gar keine Fragen, weil Glaube in der Pflege keine Rolle spielt."
+   ],
+   "richtig": 0
+  },
+  "erklaerung": "Lernen Sie die vier TEAM-Fragen: Trost, Entscheidung, Angst, Medizin."
+ }
+];
+ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "1", "abschnitt": "Abschnitt 1 „Die TEAM-Fragen“", "ziehen": 6}, { pool: POOL }));
+</script>
+</body>
+</html>

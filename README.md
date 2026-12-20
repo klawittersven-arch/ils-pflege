@@ -7,6 +7,8 @@ Die Seiten werden über GitHub Pages veröffentlicht und über QR-Codes auf den 
   und persönlicher ID per E-Mail; **ohne** Server – daran hat sich nichts geändert)
 - `drainage/` – ILS-Auftrag „Wunddrainagen: Redon- und Robinson-Drainage“ (Lernmodus, 5 Übungen + Abschlussquiz)
 - `me/` – ILS-Auftrag „Materialentfernung und pflegerische Nachsorge“ (Lernmodus, 5 Übungen + Abschlussquiz)
+- `glaube/` – ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung? (TEAM)“ (ETH, ca. 45 Minuten, Pflicht und relevant
+  für die mündliche Zwischenprüfung: 3 Übungen + Abschlussquiz, keine ILS-Challenge; Inhalte in `tools/glaube_inhalt.py`)
 - `arbeitsblatt/` – Arbeitsblätter (Word + PDF) und Lehrkraft-Informationen zu den beiden neuen Aufträgen
 - `probe/` – Probe-Auftrag zum Testen der Anmeldung (zeigt alle Aufgabentypen)
 - `lehrkraft/` – Lehrkraft-Übersicht: Wer hat welche Übung erledigt? (mit Passwort, nirgends verlinkt)
@@ -185,6 +187,19 @@ Aufgabentypen: `wahl`, `rf` (mit Begründung), `mehrfach`, `reihe`, `sortieren` 
 `assets/ils-lern.js`. Lückentext: `tausch: [["Datum", "Uhrzeit"]]` für Wörter, deren Reihenfolge egal ist („Datum und
 Uhrzeit“ = „Uhrzeit und Datum“). Bild: `auch: ["nagel"]` an einem Ziel für weitere Stellen, die ebenfalls richtig sind.
 Zahl: Es zählt die letzte Zahl der Eingabe („125 - 90 = 35“ → 35).
+
+### Glauben einschätzen (ETH, Dezember 2026)
+
+```
+python3 tools/glaube_bau.py <version>   # Smartphone-Seiten glaube/… (auch in tools/alles_bauen.py)
+python3 tools/ab_glaube.py              # Arbeitsblatt → arbeitsblatt/ILS_Glauben_einschaetzen_AB.docx/.pdf (QR-Codes mit assets/qr.js, ohne Internet)
+node tests/inhalt.test.js glaube
+```
+
+- Übung 3 ist ein **ZP-Training**: Das Schreibfeld nutzt die optionalen Felder `name`, `imPruefung`, `aufPruefung` von
+  `schreiben` (Standard bleibt „Examens-Training“ / „im Examen“ – Drainage und Materialentfernung sehen unverändert aus).
+- Die Startseite des Workers (`/`) nennt jetzt auch die bekannten Aufträge (`auftraege`) – so sieht man nach dem
+  Hochladen, ob der Worker die neue `assets/auftraege.js` schon kennt.
 
 ### Neu erzeugen (Wunddrainagen und Materialentfernung)
 
