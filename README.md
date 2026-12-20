@@ -7,8 +7,9 @@ Die Seiten werden über GitHub Pages veröffentlicht und über QR-Codes auf den 
   und persönlicher ID per E-Mail; **ohne** Server – daran hat sich nichts geändert)
 - `drainage/` – ILS-Auftrag „Wunddrainagen: Redon- und Robinson-Drainage“ (Lernmodus, 5 Übungen + Abschlussquiz)
 - `me/` – ILS-Auftrag „Materialentfernung und pflegerische Nachsorge“ (Lernmodus, 5 Übungen + Abschlussquiz)
-- `glaube/` – ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung? (TEAM)“ (ETH, ca. 45 Minuten, Pflicht und relevant
-  für die mündliche Zwischenprüfung: 3 Übungen + Abschlussquiz, keine ILS-Challenge; Inhalte in `tools/glaube_inhalt.py`)
+- `glaube/` – ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung?“ (ETH, ca. 35 Minuten, Pflicht und relevant
+  für die mündliche Zwischenprüfung: Fachtext auf dem AB, am Handy Fall-Check mit freiwilligem ZP-Training und Quiz mit
+  12 Fragen in zufälliger Reihenfolge, keine ILS-Challenge; Inhalte in `tools/glaube_inhalt.py`)
 - `arbeitsblatt/` – Arbeitsblätter (Word + PDF) und Lehrkraft-Informationen zu den beiden neuen Aufträgen
 - `probe/` – Probe-Auftrag zum Testen der Anmeldung (zeigt alle Aufgabentypen)
 - `lehrkraft/` – Lehrkraft-Übersicht: Wer hat welche Übung erledigt? (mit Passwort, nirgends verlinkt)

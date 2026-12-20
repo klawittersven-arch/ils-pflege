@@ -4,153 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Abschlussquiz: Glauben einschätzen</title>
-<link rel="stylesheet" href="../../assets/ils.css?v=v202612201800">
+<title>Quiz: Glauben einschätzen</title>
+<link rel="stylesheet" href="../../assets/ils.css?v=v202612202030">
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Abschluss</div><h1>Abschlussquiz: Glauben einschätzen</h1></div></header>
+<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Quiz</div><h1>Quiz: Glauben einschätzen</h1></div></header>
 <main>
 <div id="app"></div>
 <footer>Karoline-Breitinger-Schule · ILS-Auftrag · 3BFP2</footer>
 </main>
-<script src="../../assets/ils.js?v=v202612201800"></script>
-<script src="../../assets/ils-server.js?v=v202612201800"></script>
-<script src="../../assets/auftraege.js?v=v202612201800"></script>
-<script src="../../assets/ils-konto.js?v=v202612201800"></script>
-<script src="../../assets/ils-lern.js?v=v202612201800"></script>
+<script src="../../assets/ils.js?v=v202612202030"></script>
+<script src="../../assets/ils-server.js?v=v202612202030"></script>
+<script src="../../assets/auftraege.js?v=v202612202030"></script>
+<script src="../../assets/ils-konto.js?v=v202612202030"></script>
+<script src="../../assets/ils-lern.js?v=v202612202030"></script>
 <script>
 const POOL = [
  {
   "typ": "wahl",
-  "gruppe": "h1",
-  "frage": "Frau Hoffmann: „Sonntags höre ich den Gottesdienst im Radio. Danach geht es mir gut.“ Was passt?",
+  "fest": true,
+  "frage": "Frau B. (79) liegt nach einem Sturz im Krankenhaus. Welche Aussage beschreibt eine <b>äußere</b> Ressource?",
   "optionen": [
-   "Ressource · T",
-   "Belastung · A",
-   "Belastung · E",
-   "Belastung · M"
+   "Jeden Dienstag besucht sie die Seelsorgerin ihrer Gemeinde.",
+   "Sie vertraut fest darauf, dass Gott bei ihr ist und sie trägt.",
+   "Sie hofft sehr, dass sie bald wieder allein laufen kann.",
+   "Sie will unbedingt gesund werden, um wieder zu reisen."
   ],
   "richtig": 0,
-  "erklaerung": "Der Gottesdienst gibt ihr Trost und Kraft → Ressource (T)."
+  "erklaerung": "Äußere Ressourcen kommen aus dem Umfeld, z. B. Menschen wie die Seelsorgerin. Vertrauen, Hoffnung und der Wille, gesund zu werden, sind innere Ressourcen."
  },
  {
-  "typ": "wahl",
-  "gruppe": "h2",
-  "frage": "Frau Hoffmann: „Ich habe Angst vor dem Sterben. Gott wird mich für meine Sünden bestrafen.“ Was passt?",
-  "optionen": [
-   "Ressource · T",
-   "Belastung · A",
-   "Belastung · E",
-   "Belastung · M"
+  "typ": "sortieren",
+  "fest": true,
+  "frage": "Wie hilft der Glaube beim Bewältigen? Ordnen Sie zu: Auf welcher <b>Ebene</b> wirkt er?",
+  "kategorien": [
+   "Einstellung (Denken)",
+   "Gefühle (Fühlen)",
+   "Verhalten (Handeln)"
   ],
-  "richtig": 1,
-  "erklaerung": "Der Glaube macht ihr Angst und Schuldgefühle → Belastung (A)."
- },
- {
-  "typ": "wahl",
-  "gruppe": "h3",
-  "frage": "Frau Hoffmann: „Meine Herztabletten nehme ich nicht mehr. Gott holt mich, wann er will.“ Was passt?",
-  "optionen": [
-   "Ressource · T",
-   "Belastung · A",
-   "Belastung · E",
-   "Belastung · M"
+  "elemente": [
+   {
+    "t": "Herr A. sagt: „Gott hat einen Plan mit mir.“",
+    "k": 0,
+    "warum": "Er deutet seine Lage – das ist die Ebene Einstellung (Denken)."
+   },
+   {
+    "t": "Nach dem Segen fühlt sich Frau C. geborgen.",
+    "k": 1,
+    "warum": "Geborgenheit ist ein Gefühl – Ebene Gefühle (Fühlen)."
+   },
+   {
+    "t": "Herr D. betet jeden Abend den Rosenkranz.",
+    "k": 2,
+    "warum": "Beten ist etwas, das er tut – Ebene Verhalten (Handeln)."
+   },
+   {
+    "t": "Frau E. sagt: „Meine Krankheit hat einen Sinn.“",
+    "k": 0,
+    "warum": "Sie gibt der Krankheit eine Bedeutung – Ebene Einstellung (Denken)."
+   },
+   {
+    "t": "Nach dem Gottesdienst ist Herr F. ruhig und zuversichtlich.",
+    "k": 1,
+    "warum": "Ruhe und Zuversicht sind Gefühle – Ebene Gefühle (Fühlen)."
+   },
+   {
+    "t": "Frau G. zündet für ihren Sohn eine Kerze an.",
+    "k": 2,
+    "warum": "Eine Kerze anzünden ist eine Handlung – Ebene Verhalten (Handeln)."
+   }
   ],
-  "richtig": 3,
-  "erklaerung": "Der Glaube hält sie von der Behandlung ab → Belastung (M)."
- },
- {
-  "typ": "wahl",
-  "gruppe": "h4",
-  "frage": "Frau Hoffmann: „Meine Nichte will, dass ich jeden Abend mit ihr in der Bibel lese. Ich bin aber so müde.“ Was passt?",
-  "optionen": [
-   "Ressource · T",
-   "Belastung · A",
-   "Belastung · E",
-   "Belastung · M"
-  ],
-  "richtig": 2,
-  "erklaerung": "Die Nichte macht Druck, Frau Hoffmann entscheidet nicht selbst → Belastung (E)."
- },
- {
-  "typ": "wahl",
-  "gruppe": "h3",
-  "frage": "Frau Hoffmann nimmt ihre Herztabletten nicht mehr, weil Gott sie holen soll, wann er will. Was tun Sie?",
-  "optionen": [
-   "Zuhören, ihren Glauben nicht abwerten und die Hausärztin informieren.",
-   "Ihr sagen, dass ihr Glaube falsch ist, und die Tabletten ins Essen mischen.",
-   "Nichts tun – das ist ihr Glaube, darüber spricht man in der Pflege nicht.",
-   "Sofort den Pfarrer anrufen, damit er ihr die Tabletten verordnet."
-  ],
-  "richtig": 0,
-  "erklaerung": "Gefahr für die Gesundheit: die Hausärztin informieren. Den Glauben nicht abwerten, nichts heimlich geben."
- },
- {
-  "typ": "luecke",
-  "frage": "Ergänzen Sie.",
-  "text": "Hilft der Glaube einem Menschen, ist er eine {{Ressource}}. Schadet er ihm, ist er eine {{Belastung}}.",
-  "extra": [
-   "Religion",
-   "Krise"
-  ],
-  "erklaerung": "Ressource = Kraftquelle, Belastung = der Glaube schadet."
+  "erklaerung": "Bewältigung (Coping) geschieht auf drei Ebenen: Einstellung (wie deute ich meine Lage?), Gefühle (Trost, Ruhe, Geborgenheit) und Verhalten (beten, Kerze, Gottesdienst)."
  },
  {
   "typ": "rf",
-  "aussage": "Ist der Glaube für Frau Hoffmann eine Ressource, können Pflegende ihr z. B. einen Besuch der Seelsorge anbieten.",
-  "richtig": true,
-  "begruendung": {
-   "optionen": [
-    "Pflegende unterstützen den Glauben, wenn er hilft – z. B. mit Seelsorge oder Ruhe zum Beten.",
-    "Seelsorge ist nur für Menschen, die bald sterben, und nicht für andere Bewohner.",
-    "Pflegende dürfen nie über Glauben sprechen, nur die Ärztin darf das tun."
-   ],
-   "richtig": 0
-  },
-  "erklaerung": "Ist der Glaube eine Ressource, unterstützen Pflegende ihn."
- },
- {
-  "typ": "rf",
-  "aussage": "Ist der Glaube eine Belastung, sagen Pflegende dem Menschen, dass sein Glaube falsch ist.",
+  "fest": true,
+  "aussage": "Herr H. fragt im Krankenhaus: „Warum gerade ich, Gott?“ Das zeigt: Sein Glaube ist für ihn eine Belastung.",
   "richtig": false,
   "begruendung": {
    "optionen": [
-    "Sie werten den Glauben nicht ab: zuhören, Seelsorge anbieten, bei Gefahr die Ärztin informieren.",
-    "Pflegende sagen es nur, wenn die Familie zustimmt. Sonst schweigen sie lieber dazu.",
-    "Pflegende reden nie darüber und lassen den Menschen mit seinem Glauben ganz allein."
+    "Klagen und Fragen gehören zum Glauben. Eine Belastung ist es erst, wenn Angst und Schuld bleiben.",
+    "Wer Gott so etwas fragt, hat seinen Glauben schon verloren. Er hat darum keine Belastung mehr.",
+    "Solche Fragen stellen nur Menschen, die gar nicht an Gott glauben. Glaube spielt hier keine Rolle."
    ],
    "richtig": 0
   },
-  "erklaerung": "Nicht abwerten – zuhören, Seelsorge anbieten, bei Gefahr die Ärztin informieren."
+  "erklaerung": "Auch gläubige Menschen klagen – schon die Bibel kennt Klagegebete. Klage ist nicht automatisch eine Belastung."
  },
  {
   "typ": "wahl",
-  "gruppe": "ohne",
-  "frage": "Herr Brenner (Mitbewohner): „Mit Kirche habe ich nichts am Hut. Aber mein Garten gibt mir Kraft.“ Was stimmt?",
+  "fest": true,
+  "frage": "Frau D. (68) hatte einen Schlaganfall. Sie sagt: „Das ist die Strafe Gottes für mein Leben.“ Warum ist diese Deutung für Pflegende wichtig?",
   "optionen": [
-   "Der Garten gibt ihm Trost und Kraft – das ist seine Ressource.",
-   "Ohne Glauben hat er keine Ressource – das ist klar eine Belastung.",
-   "Die TEAM-Fragen passen nicht, man kann nichts einschätzen.",
-   "Er braucht dringend einen Glauben, sonst wird er krank."
+   "Sie beeinflusst, ob Frau D. Hilfe und Behandlung annimmt.",
+   "Sie zeigt, dass Frau D. einen besonders starken Glauben hat.",
+   "Sie muss sofort korrigiert werden, weil Gott niemanden straft.",
+   "Sie ist unwichtig, denn es zählt nur der medizinische Befund."
   ],
   "richtig": 0,
-  "erklaerung": "Auch ohne Religion gibt es Kraftquellen. Fragen Sie: „Was gibt Ihnen Trost und Kraft?“"
+  "erklaerung": "Wie ein Mensch seine Krankheit deutet, beeinflusst sein Verhalten: Wer sich bestraft fühlt, nimmt Hilfe vielleicht schlechter an. Pflegende hören zu – sie korrigieren den Glauben nicht."
  },
  {
   "typ": "wahl",
-  "gruppe": "zp",
-  "frage": "In der ZP fragt die Prüferin nach den „vier Fragen“ zu Glauben als Ressource oder Belastung. Was meint sie?",
+  "fest": true,
+  "frage": "Frau L. zieht ins Pflegeheim. Im Stammblatt steht: evangelisch. Was tun Sie <b>zuerst</b>?",
   "optionen": [
-   "Trost, Entscheidung, Angst und Medizin",
-   "die fünf Stufen des religiösen Urteils",
-   "die drei Stadien einer Krise nach Schuchardt",
-   "die vier Bereiche der Krisenzeichen G, D, V, K"
+   "Sie fragen Frau L., was ihr der Glaube bedeutet und was sie sich wünscht.",
+   "Sie legen ihr eine Bibel auf den Nachttisch, damit sie gleich darin lesen kann.",
+   "Sie melden sie für den Gottesdienst am Sonntag an, das passt zu ihr.",
+   "Sie sprechen das Thema gar nicht an, denn Glaube ist Privatsache."
   ],
   "richtig": 0,
-  "erklaerung": "„Die vier Fragen“ = TEAM. Die Prüferin sagt das Merkwort nicht."
+  "erklaerung": "Die Konfession im Stammblatt sagt nicht, was ein Mensch glaubt und braucht. Fragen Sie nach – statt zu vermuten."
+ },
+ {
+  "typ": "wahl",
+  "fest": true,
+  "frage": "Herr F. (81) sagt: „Ob ich nach dem Krankenhaus in die Reha gehe, soll mein Sohn mit mir entscheiden. Das ist mir wichtig.“ Ist das eine Belastung nach der Frage „Entscheidet der Mensch selbst?“",
+  "optionen": [
+   "Nein: Er hat selbst gewählt, seinen Sohn mitentscheiden zu lassen.",
+   "Ja: Wer die Familie mitentscheiden lässt, steht dabei immer unter Druck.",
+   "Ja: Über eine Reha dürfen Angehörige nie mitreden, nur die Ärztin.",
+   "Nein: Der Sohn entscheidet sowieso, denn sein Vater ist schon alt."
+  ],
+  "richtig": 0,
+  "erklaerung": "Mitentscheiden ist kein Druck. Belastend wäre es, wenn andere gegen seinen Willen bestimmen."
+ },
+ {
+  "typ": "rf",
+  "fest": true,
+  "aussage": "In mehreren Religionen müssen kranke Menschen nicht fasten.",
+  "richtig": true,
+  "begruendung": {
+   "optionen": [
+    "Im Islam, im Judentum und in der katholischen Kirche sind Kranke vom Fasten befreit.",
+    "Fasten gibt es nur im Islam. Christen und Juden kennen überhaupt kein Fasten.",
+    "Kranke müssen immer fasten, außer der Imam erlaubt es ihnen ausdrücklich."
+   ],
+   "richtig": 0
+  },
+  "erklaerung": "Die Religionen schützen die Gesundheit: Kranke sind vom Fasten befreit. Glaube und Medizin passen meist zusammen."
+ },
+ {
+  "typ": "wahl",
+  "fest": true,
+  "frage": "Herr M. (75) hat hohen Blutdruck. Er sagt: „Die Tabletten nehme ich nicht mehr. Gott wird mich heilen.“ Was ist der beste nächste Schritt?",
+  "optionen": [
+   "Nachfragen und zuhören, die Ärztin informieren und Seelsorge anbieten.",
+   "Die Tabletten ab jetzt zerkleinern und heimlich ins Essen mischen.",
+   "Ihm deutlich erklären, dass sein Glaube falsch ist und ihm nicht helfen wird.",
+   "Nichts tun, denn sein Glaube ist Privatsache und geht niemanden an."
+  ],
+  "richtig": 0,
+  "erklaerung": "Der Glaube hält ihn von der Behandlung ab (M – Medizin) – das ist eine Belastung. Pflegende werten den Glauben nicht ab, informieren die Ärztin und bieten Seelsorge an. Heimlich Medikamente geben ist verboten."
+ },
+ {
+  "typ": "mehrfach",
+  "fest": true,
+  "frage": "Herr N. sagt oft: „Gott hat mich vergessen.“ Er wirkt verzweifelt. Was passt? Wählen Sie <b>drei</b> Antworten.",
+  "optionen": [
+   "zuhören und seine Gefühle ernst nehmen",
+   "ein Gespräch mit der Seelsorge anbieten",
+   "die Beobachtung im Team besprechen",
+   "ihm Bibelstellen zeigen, die das Gegenteil beweisen",
+   "ihm den eigenen Glauben als Lösung empfehlen",
+   "Kreuz und Gebetbuch wegräumen, damit er nicht grübelt"
+  ],
+  "richtig": [
+   0,
+   1,
+   2
+  ],
+  "erklaerung": "Bei Belastung: zuhören und aushalten, nicht abwerten, nicht streiten, Seelsorge anbieten, im Team besprechen."
+ },
+ {
+  "typ": "wahl",
+  "fest": true,
+  "frage": "Herr G. (70) sagt: „Mit Gott und Kirche habe ich nichts am Hut.“ Welche Frage passt trotzdem?",
+  "optionen": [
+   "„Was gibt Ihnen Kraft, wenn es schwer wird?“",
+   "„Warum glauben Sie denn nicht an Gott?“",
+   "„Möchten Sie nicht doch mit dem Pfarrer reden?“",
+   "„Welcher Religion gehörten Ihre Eltern an?“"
+  ],
+  "richtig": 0,
+  "erklaerung": "Auch ohne Religion sucht jeder Mensch Sinn und Halt (Spiritualität). Kraftquellen wie Familie, Musik oder Natur sind seine Ressourcen."
+ },
+ {
+  "typ": "wahl",
+  "fest": true,
+  "frage": "Herr R. (86) ging früher jeden Morgen in die Messe. Im Pflegeheim gibt es nur sonntags einen Gottesdienst. Was folgt aus der Pflege-Charta?",
+  "optionen": [
+   "Das Heim sucht mit ihm nach Wegen, seinen Glauben im Alltag zu leben.",
+   "Das Heim muss ab sofort jeden Morgen eine eigene Messe für ihn feiern.",
+   "Nichts – im Pflegeheim gelten feste Zeiten für alle Bewohner gleich.",
+   "Er muss sich anpassen, denn Religion ist im Pflegeheim Privatsache."
+  ],
+  "richtig": 0,
+  "erklaerung": "Nach Artikel 7 der Pflege-Charta darf jeder pflegebedürftige Mensch seine Religion ausüben. Das Heim hilft dabei, z. B. mit einer Übertragung der Messe, einem Besuch des Pfarrers oder einer Begleitung zur Kirche."
+ },
+ {
+  "typ": "wahl",
+  "fest": true,
+  "frage": "Zwischenprüfung: „Beurteilen Sie mit einer der vier Fragen, ob der Glaube für Frau P. eine Ressource oder eine Belastung ist.“ Frau P. liest jeden Morgen im Koran und ist danach ruhig. Welche Antwort bekommt volle Punkte?",
+  "optionen": [
+   "Ressource: Er gibt ihr Trost und Kraft (T) – nach dem Lesen ist sie ruhig.",
+   "Ressource: Frau P. ist Muslima, und der Islam ist ihr sehr wichtig.",
+   "Ressource, denn Glaube tut allen alten Menschen grundsätzlich gut.",
+   "Ressource."
+  ],
+  "richtig": 0,
+  "erklaerung": "Volle Punkte: Urteil + passende Frage + Begründung aus dem Fall. „Muslima“ ist ein Etikett, „tut allen gut“ hat keinen Fallbezug, „Ressource.“ allein ist nur das Urteil."
  }
 ];
-ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "quiz", "abschluss": true, "abschnitt": "alle Abschnitte des Arbeitsblatts", "ziehen": 8, "fehlerMax": 2, "pauseSek": 30, "intro": "Neuer Fall: <strong>Frau Hoffmann</strong> (84) lebt im Pflegeheim. Sie ist evangelisch und hat eine Herzschwäche. Sie dürfen höchstens 2 Fehler machen."}, { pool: POOL }));
+ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "quiz", "abschluss": true, "mischen": true, "abschnitt": "den Fachtext auf Seite 2 und 3", "ziehen": 12, "fehlerMax": 3, "pauseSek": 30, "intro": "12 Fragen zum ganzen Fachtext – jede mit einem kurzen neuen Fall. Sie dürfen höchstens 3 Fehler machen."}, { pool: POOL }));
 </script>
 </body>
 </html>

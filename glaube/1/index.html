@@ -4,161 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Übung 1: Die TEAM-Fragen</title>
-<link rel="stylesheet" href="../../assets/ils.css?v=v202612201800">
+<title>Fall-Check: Herr Kowalski</title>
+<link rel="stylesheet" href="../../assets/ils.css?v=v202612202030">
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Übung 1 von 3</div><h1>Übung 1: Die TEAM-Fragen</h1></div></header>
+<header class="top"><div class="wrap"><div class="kicker">ILS Glauben einschätzen · Fall-Check</div><h1>Fall-Check: Herr Kowalski</h1></div></header>
 <main>
 <div id="app"></div>
 <footer>Karoline-Breitinger-Schule · ILS-Auftrag · 3BFP2</footer>
 </main>
-<script src="../../assets/ils.js?v=v202612201800"></script>
-<script src="../../assets/ils-server.js?v=v202612201800"></script>
-<script src="../../assets/auftraege.js?v=v202612201800"></script>
-<script src="../../assets/ils-konto.js?v=v202612201800"></script>
-<script src="../../assets/ils-lern.js?v=v202612201800"></script>
+<script src="../../assets/ils.js?v=v202612202030"></script>
+<script src="../../assets/ils-server.js?v=v202612202030"></script>
+<script src="../../assets/auftraege.js?v=v202612202030"></script>
+<script src="../../assets/ils-konto.js?v=v202612202030"></script>
+<script src="../../assets/ils-lern.js?v=v202612202030"></script>
 <script>
 const POOL = [
  {
-  "typ": "reihe",
+  "typ": "dialog",
   "fest": true,
-  "frage": "Das Merkwort heißt <b>TEAM</b>. Bringen Sie die vier Fragen in die richtige Reihenfolge: T – E – A – M.",
-  "schritte": [
-   "Gibt der Glaube Trost und Kraft?",
-   "Entscheidet der Mensch selbst?",
-   "Macht der Glaube Angst oder Schuldgefühle?",
-   "Passt der Glaube zur medizinischen Behandlung?"
-  ],
-  "erklaerung": "T – Trost, E – Entscheidung, A – Angst, M – Medizin. Lernen Sie die Fragen immer in dieser Reihenfolge."
- },
- {
-  "typ": "luecke",
-  "fest": true,
-  "frage": "Ergänzen Sie das Merkwort TEAM.",
-  "text": "T wie {{Trost}} · E wie {{Entscheidung}} · A wie {{Angst}} · M wie {{Medizin}}",
-  "extra": [
-   "Toleranz",
-   "Ehrlichkeit",
-   "Mitgefühl"
-  ],
-  "erklaerung": "TEAM = Trost, Entscheidung, Angst, Medizin."
- },
- {
-  "typ": "wahl",
-  "gruppe": "begriff",
-  "frage": "Der Glaube ist für einen Menschen eine <b>Ressource</b>. Was bedeutet das?",
-  "optionen": [
-   "Der Glaube hilft ihm und gibt ihm Kraft.",
-   "Der Glaube schadet ihm und macht sein Leben schwerer.",
-   "Der Mensch hat keinen Glauben und keine Religion.",
-   "Der Mensch muss seinen Glauben vor anderen verstecken."
-  ],
-  "richtig": 0,
-  "erklaerung": "Ressource = Kraftquelle: Der Glaube hilft dem Menschen. Das Gegenteil ist eine Belastung: Der Glaube schadet ihm."
- },
- {
-  "typ": "wahl",
-  "gruppe": "begriff",
-  "frage": "Der Glaube ist für einen Menschen eine <b>Belastung</b>. Was bedeutet das?",
-  "optionen": [
-   "Der Glaube schadet ihm oder macht sein Leben schwerer.",
-   "Der Glaube hilft ihm und gibt ihm Trost und Kraft.",
-   "Der Mensch geht nicht mehr in die Kirche oder Moschee.",
-   "Der Mensch spricht mit niemandem über seinen Glauben."
-  ],
-  "richtig": 0,
-  "erklaerung": "Belastung: Der Glaube schadet dem Menschen, z. B. weil er Angst macht oder von der Behandlung abhält."
- },
- {
-  "typ": "sortieren",
-  "fest": true,
-  "frage": "Brücke: Sie kennen die acht Prüffragen aus „Heilmittel oder Rauschgift?“. In welcher TEAM-Frage steckt die alte Prüffrage?",
-  "kategorien": [
-   "T – Trost",
-   "E – Entscheidung",
-   "A – Angst",
-   "M – Medizin"
-  ],
-  "elemente": [
+  "stil": "fall",
+  "frage": "Fall-Check: Herr Kowalski (84) lebt seit einem Jahr im Pflegeheim. Er hat eine Herzschwäche und ist katholisch. Prüfen Sie seinen Glauben Schritt für Schritt mit den vier Fragen.",
+  "knoten": [
    {
-    "t": "Zweck – Wofür wird es genommen?",
-    "k": 0,
-    "warum": "Wofür ist der Glaube gut? Er gibt Trost und Kraft."
+    "text": "Jeden Abend betet Herr Kowalski den Rosenkranz. Danach schläft er ruhig ein.",
+    "frage": "Welche Frage passt – und was ergibt sie?",
+    "optionen": [
+     {
+      "t": "T – Trost: Ressource. Das Gebet beruhigt ihn am Abend.",
+      "richtig": true,
+      "rueck": "Genau: Nach dem Rosenkranz ist er ruhig. Der Glaube gibt ihm Trost und Kraft."
+     },
+     {
+      "t": "A – Angst: Belastung. Er muss jeden Abend aus Pflicht beten.",
+      "richtig": false,
+      "rueck": "Von Pflicht oder Angst steht nichts im Fall. Er wird ruhig – der Glaube hilft ihm."
+     },
+     {
+      "t": "E – Entscheidung: Belastung. Die Kirche zwingt ihn.",
+      "richtig": false,
+      "rueck": "Niemand zwingt ihn. Er betet selbst – und schläft danach ruhig ein."
+     }
+    ]
    },
    {
-    "t": "Abhängigkeit – Macht es selbstständiger oder abhängiger?",
-    "k": 1,
-    "warum": "Entscheidet der Mensch selbst – oder bestimmen andere über ihn?"
+    "text": "Seine Herztabletten nimmt er regelmäßig. Der Pfarrer hat ihm gesagt: „Gott hat uns auch die Ärzte geschenkt.“",
+    "frage": "Welche Frage passt – und was ergibt sie?",
+    "optionen": [
+     {
+      "t": "M – Medizin: Ressource. Glaube und Behandlung passen zusammen.",
+      "richtig": true,
+      "rueck": "Richtig: Sein Glaube hält ihn nicht von den Tabletten ab – der Pfarrer bestärkt ihn sogar."
+     },
+     {
+      "t": "M – Medizin: Belastung. Der Pfarrer bestimmt über die Tabletten.",
+      "richtig": false,
+      "rueck": "Der Pfarrer bestimmt nichts. Er bestärkt Herrn Kowalski, die Behandlung anzunehmen."
+     },
+     {
+      "t": "E – Entscheidung: Belastung. Der Pfarrer übt Druck auf ihn aus.",
+      "richtig": false,
+      "rueck": "Das ist kein Druck, sondern ein Rat. Herr Kowalski nimmt seine Tabletten selbst."
+     }
+    ]
    },
    {
-    "t": "Nebenwirkungen – Was passiert außerdem?",
-    "k": 2,
-    "warum": "Eine schlimme „Nebenwirkung“ des Glaubens: Angst oder Schuldgefühle."
+    "text": "Seit ein paar Tagen ist er bedrückt. Er sagt zu Ihnen: „Meine Krankheit ist die Strafe dafür, dass ich meine Frau damals allein gelassen habe.“",
+    "frage": "Welche Frage passt – und was ergibt sie?",
+    "optionen": [
+     {
+      "t": "A – Angst: Belastung. Er fühlt sich schuldig und bestraft.",
+      "richtig": true,
+      "rueck": "Richtig: Er deutet seine Krankheit als Strafe. Das macht Schuldgefühle – der Glaube belastet ihn hier."
+     },
+     {
+      "t": "T – Trost: Ressource. Er spricht offen über seinen Glauben.",
+      "richtig": false,
+      "rueck": "Offen sprechen ist gut – aber was er sagt, tröstet ihn nicht. Er fühlt sich bestraft."
+     },
+     {
+      "t": "M – Medizin: Belastung. Er lehnt seine Tabletten jetzt ab.",
+      "richtig": false,
+      "rueck": "Von den Tabletten sagt er nichts. Er fühlt sich schuldig und bestraft."
+     }
+    ]
    },
    {
-    "t": "Wechselwirkungen – Wie verträgt es sich mit anderem?",
-    "k": 3,
-    "warum": "Verträgt sich der Glaube mit der medizinischen Behandlung?"
+    "text": "Seine Tochter möchte, dass er jetzt bald beichtet. Herr Kowalski sagt: „Ich bin noch nicht so weit.“",
+    "frage": "Welche Frage passt – und was ergibt sie?",
+    "optionen": [
+     {
+      "t": "E – Entscheidung: Belastung. Die Tochter drängt, er will noch nicht.",
+      "richtig": true,
+      "rueck": "Richtig: Nicht die Beichte ist das Problem, sondern der Druck. Er soll selbst entscheiden, wann er so weit ist."
+     },
+     {
+      "t": "T – Trost: Ressource. Die Beichte wird ihn ganz sicher trösten.",
+      "richtig": false,
+      "rueck": "Vielleicht hilft ihm eine Beichte später. Jetzt will er nicht – und die Tochter drängt ihn."
+     },
+     {
+      "t": "A – Angst: Belastung. Die Beichte macht ihm große Angst.",
+      "richtig": false,
+      "rueck": "Von Angst vor der Beichte sagt er nichts. Er ist nur noch nicht so weit – und die Tochter drängt."
+     }
+    ]
+   },
+   {
+    "text": "Sie fassen Ihre Ergebnisse zusammen.",
+    "frage": "Ist der Glaube für Herrn Kowalski eine Ressource oder eine Belastung?",
+    "optionen": [
+     {
+      "t": "Teils, teils: Trost und Medizin helfen, Angst und Druck belasten.",
+      "richtig": true,
+      "rueck": "Genau: Oft ist der Glaube beides. Darum prüfen Sie immer alle vier Fragen."
+     },
+     {
+      "t": "Nur Ressource: Er betet viel und nimmt zuverlässig seine Tabletten.",
+      "richtig": false,
+      "rueck": "Das stimmt für T und M. Aber die Schuldgefühle (A) und der Druck der Tochter (E) belasten ihn."
+     },
+     {
+      "t": "Nur Belastung: Wer sich schuldig fühlt, hat gar keinen Halt mehr.",
+      "richtig": false,
+      "rueck": "Die Schuldgefühle belasten ihn. Aber das Gebet beruhigt ihn und passt zur Behandlung – das hilft."
+     }
+    ]
+   },
+   {
+    "text": "Am Abend sitzt Herr Kowalski still im Sessel. Er wirkt traurig.",
+    "frage": "Was tun Sie?",
+    "optionen": [
+     {
+      "t": "Zuhören, seine Schuldgefühle ernst nehmen und ein Gespräch mit der Seelsorge anbieten.",
+      "richtig": true,
+      "rueck": "Richtig: Sie hören zu, werten nicht ab und bieten Seelsorge an – ohne Druck."
+     },
+     {
+      "t": "Ihm sagen, dass Gott niemanden bestraft, und danach schnell das Thema wechseln.",
+      "richtig": false,
+      "rueck": "Gut gemeint, aber Sie nehmen ihn so nicht ernst. Hören Sie zu und bieten Sie Seelsorge an."
+     },
+     {
+      "t": "Mit der Tochter gleich einen Termin zur Beichte ausmachen, damit es ihm besser geht.",
+      "richtig": false,
+      "rueck": "Dann entscheiden andere über ihn. Er hat gesagt, dass er noch nicht so weit ist."
+     }
+    ]
+   },
+   {
+    "text": "Zum Schluss ein Blick auf die Zwischenprüfung. Die Prüferin fragt: „Nennen Sie die vier Fragen, mit denen Pflegende prüfen, ob Glaube eine Ressource oder eine Belastung ist.“",
+    "frage": "Welche Antwort bekommt volle Punkte?",
+    "optionen": [
+     {
+      "t": "Gibt er Trost und Kraft? Entscheidet der Mensch selbst? Macht er Angst oder Schuld? Passt er zur Behandlung?",
+      "richtig": true,
+      "rueck": "Richtig: Trost, Entscheidung, Angst, Medizin – das Merkwort TEAM."
+     },
+     {
+      "t": "Gibt er Trost? Hat der Mensch Familie? Macht er Angst? Nimmt er seine Medikamente regelmäßig ein?",
+      "richtig": false,
+      "rueck": "Zwei Fragen fehlen: Entscheidet der Mensch selbst? Passt der Glaube zur Behandlung?"
+     },
+     {
+      "t": "Glaubt er an Gott? Betet er täglich? Geht er in den Gottesdienst? Hat er Angst vor dem Sterben?",
+      "richtig": false,
+      "rueck": "Das sind Fragen nach dem Glaubensleben. Die vier Fragen heißen: Trost, Entscheidung, Angst, Medizin."
+     }
+    ]
    }
   ],
-  "erklaerung": "Zweck → T, Abhängigkeit → E, Nebenwirkungen → A, Wechselwirkungen → M. Für die Prüfung reichen die vier TEAM-Fragen."
- },
- {
-  "typ": "wahl",
-  "gruppe": "welche",
-  "frage": "Mit welcher TEAM-Frage prüfen Sie: Lässt ein Mensch wegen seines Glaubens ein Medikament weg?",
-  "optionen": [
-   "M – Passt er zur medizinischen Behandlung?",
-   "T – Gibt der Glaube Trost und Kraft?",
-   "E – Entscheidet der Mensch selbst?",
-   "A – Macht der Glaube Angst oder Schuld?"
-  ],
-  "richtig": 0,
-  "erklaerung": "M – Medizin: Passt der Glaube zur medizinischen Behandlung – oder hält er davon ab?"
- },
- {
-  "typ": "wahl",
-  "gruppe": "welche",
-  "frage": "Mit welcher TEAM-Frage prüfen Sie: Machen die Familie oder die Gemeinde einem Menschen Druck?",
-  "optionen": [
-   "E – Entscheidet der Mensch selbst?",
-   "T – Gibt der Glaube Trost und Kraft?",
-   "A – Macht der Glaube Angst oder Schuld?",
-   "M – Passt er zur medizinischen Behandlung?"
-  ],
-  "richtig": 0,
-  "erklaerung": "E – Entscheidung: Entscheidet der Mensch selbst – oder machen andere Druck?"
- },
- {
-  "typ": "wahl",
-  "gruppe": "welche",
-  "frage": "Mit welcher TEAM-Frage prüfen Sie: Hat ein Mensch Angst, dass Gott ihn bestraft?",
-  "optionen": [
-   "A – Macht der Glaube Angst oder Schuld?",
-   "T – Gibt der Glaube Trost und Kraft?",
-   "E – Entscheidet der Mensch selbst?",
-   "M – Passt er zur medizinischen Behandlung?"
-  ],
-  "richtig": 0,
-  "erklaerung": "A – Angst: Macht der Glaube Angst oder Schuldgefühle?"
- },
- {
-  "typ": "rf",
-  "aussage": "Für die Zwischenprüfung müssen Sie alle acht alten Prüffragen auswendig können.",
-  "richtig": false,
-  "begruendung": {
-   "optionen": [
-    "Es reichen die vier TEAM-Fragen. Sie prüfen das Wichtigste und sind leichter zu lernen.",
-    "Es reichen zwei Fragen, nämlich „Dosis“ und „Reinheit“, denn darum geht es beim Glauben.",
-    "Man braucht gar keine Fragen, weil Glaube in der Pflege keine Rolle spielt."
-   ],
-   "richtig": 0
-  },
-  "erklaerung": "Lernen Sie die vier TEAM-Fragen: Trost, Entscheidung, Angst, Medizin."
+  "erklaerung": "Rosenkranz → Ressource (T) · Tabletten → Ressource (M) · Strafe → Belastung (A) · Druck der Tochter → Belastung (E). Der Glaube ist hier beides. Pflegende hören zu und bieten Seelsorge an – ohne Druck."
  }
 ];
-ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "1", "abschnitt": "Abschnitt 1 „Die TEAM-Fragen“", "ziehen": 6}, { pool: POOL }));
+const SCHREIBEN = {
+ "name": "ZP-Training",
+ "freiwillig": true,
+ "imPruefung": "in der Zwischenprüfung",
+ "aufPruefung": "auf die Zwischenprüfung",
+ "auftrag": "Denken Sie an einen Menschen aus Ihrem Praxiseinsatz (nur mit Anfangsbuchstaben, z. B. Frau M.). <strong>Beurteilen Sie</strong> mit einer der vier Fragen, ob der Glaube für ihn eher eine Ressource oder eine Belastung ist. Begründen Sie mit einem Beispiel aus seinem Alltag. (Keine Religion? Was gibt ihm Trost und Kraft?)",
+ "ort": "auf die Linien im Kasten „ZP-Training“ auf Seite 4 des Arbeitsblatts (2–3 Sätze)",
+ "minSek": 30,
+ "punkte": [
+  "Urteil: eher Ressource oder eher Belastung",
+  "passende Frage (Trost, Entscheidung, Angst oder Medizin)",
+  "Begründung mit einem Beispiel aus dem Alltag des Menschen"
+ ],
+ "muster": [
+  "**Beispiel 1:** Für Frau M. (85) ist ihr Glaube eher eine **Ressource**. Er gibt ihr **Trost und Kraft (T)**: Jeden Sonntag schaut sie den Gottesdienst im Fernsehen. Danach ist sie ruhig und zufrieden.",
+  "**Beispiel 2:** Für Herrn K. (78) ist sein Glaube eher eine **Belastung**. Er macht ihm **Angst und Schuldgefühle (A)**: Er sagt oft: „Gott bestraft mich mit dieser Krankheit.“",
+  "**Beispiel 3 (ohne Religion):** Frau S. (90) glaubt nicht an Gott. **Trost und Kraft (T)** geben ihr ihr Garten und ihre Katze – das ist ihre **Ressource**."
+ ],
+ "hinweis": "Tipp: In der Zwischenprüfung fragt die Prüferin nach dem Menschen aus Ihrer <strong>praktischen Prüfung</strong>. Achten Sie dort auch darauf, welche Rolle der Glaube für ihn spielt."
+};
+ILSLern.uebung(Object.assign({"mount": "#app", "ils": "glaube", "schritt": "1", "abschnitt": "Abschnitt 7 „Das Werkzeug: die vier Fragen (TEAM)“ im Fachtext", "ziehen": 1}, { pool: POOL, schreiben: SCHREIBEN }));
 </script>
 </body>
 </html>

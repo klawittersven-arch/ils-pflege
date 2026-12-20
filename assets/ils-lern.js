@@ -10,9 +10,11 @@
      zuSchnellMax: 3,       // so oft zu schnell getippt → kurze Lesepause, danach weiter mit derselben Aufgabe
      tempoPauseSek: 15,     // Länge dieser Lesepause (auch im Abschlussquiz)
      abschluss: false,      // true = Abschlussquiz (erst nach allen Übungen)
+     mischen: false,        // true = gezogene Aufgaben in zufälliger Reihenfolge (sonst wie im Pool)
      pool: [ …Aufgaben… ],
      schreiben: { auftrag, ort, minSek, punkte: [...], muster: [...], hinweis }   // optional: Examens-Training mit Musterantwort und Checkliste
                 // optional auch name ('Examens-Training'), imPruefung ('im Examen'), aufPruefung ('auf das Examen') – z. B. für ein ZP-Training
+                // optional freiwillig: true → Hinweis „freiwillig“ und ein Knopf zum Überspringen
    })
 
    Aufgabentypen (Feld typ) – alle mit frage (HTML), erklaerung, optional thema, gruppe, fest, bild:
@@ -420,7 +422,7 @@ const ILSLern = (() => {
     }
 
     function durchgangStarten() {
-      Object.assign(S, { ziehung: ziehen(cfg.pool, n), i: 0, fehler: 0, zuSchnell: 0, fehlerfrei: 0, themen: [], phase: 'karten', gemeldet: false, schreibenAb: 0, tempoPauseFaellig: false });
+      Object.assign(S, { ziehung: cfg.mischen ? mischen(ziehen(cfg.pool, n)) : ziehen(cfg.pool, n), i: 0, fehler: 0, zuSchnell: 0, fehlerfrei: 0, themen: [], phase: 'karten', gemeldet: false, schreibenAb: 0, tempoPauseFaellig: false });
       sichern();
       zeigen();
     }
@@ -647,14 +649,19 @@ const ILSLern = (() => {
     function schreibenZeigen() {
       const sch = cfg.schreiben;
       if (!S.schreibenAb) { S.schreibenAb = Date.now(); sichern(); }
-      const karte = titelKarte('✍️ ' + (sch.name || 'Examens-Training'),
-        el('p', {}, `Die Aufgaben am Handy sind geschafft. Jetzt üben Sie das, was ${sch.imPruefung || 'im Examen'} verlangt wird: eine Antwort `, el('strong', {}, 'selbst schreiben'), '.'),
+      const karte = titelKarte('✍️ ' + (sch.name || 'Examens-Training') + (sch.freiwillig ? ' (freiwillig)' : ''),
+        el('p', {}, `Die Aufgaben am Handy sind geschafft. ${sch.freiwillig ? 'Freiwillig' : 'Jetzt'} üben Sie das, was ${sch.imPruefung || 'im Examen'} verlangt wird: eine Antwort `, el('strong', {}, 'selbst schreiben'), '.'),
         el('div', { class: 'lern-auftrag', html: sch.auftrag }),
         el('p', {}, 'Schreiben Sie Ihre Antwort ', el('strong', {}, sch.ort || 'in den Kasten „Examens-Training“ auf dem Arbeitsblatt'), '. Danach vergleichen Sie hier mit dem Erwartungshorizont.'));
       const anzeige = el('div', { class: 'countdown small' });
       const knopf = el('button', { type: 'button', class: 'btn block', id: 'lern-geschrieben', disabled: true }, 'Ich habe meine Antwort aufgeschrieben');
       knopf.addEventListener('click', () => { S.phase = 'checkliste'; sichern(); zeigen(); });
       karte.append(anzeige, knopf);
+      if (sch.freiwillig) {
+        const ueberspringen = el('button', { type: 'button', class: 'btn block secondary', id: 'lern-ueberspringen' }, 'Überspringen – heute nicht (freiwillig)');
+        ueberspringen.addEventListener('click', () => { clearInterval(uhr); S.phase = 'fertig'; sichern(); zeigen(); });
+        karte.append(ueberspringen);
+      }
       inhalt.append(karte);
       const ticken = () => {
         const rest = Math.ceil((S.schreibenAb + (sch.minSek || 30) * 1000 - Date.now()) / 1000);

@@ -1,9 +1,13 @@
-"""Arbeitsblatt (Infotext + QR-Codes + ZP-Training) für den ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung? (TEAM)“.
+"""Arbeitsblatt (Fachtext + QR-Codes + freiwilliges ZP-Training) für den ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung?“.
 
-ETH, 2. Ausbildungsjahr, ca. 45 Minuten, Pflicht und relevant für die mündliche Zwischenprüfung.
+ETH, 2. Ausbildungsjahr, ca. 35 Minuten, Pflicht und relevant für die mündliche Zwischenprüfung.
+Neufassung 20.12.2026 nach Svens Rückmeldung: erst ein Fachtext (höchstens zwei Seiten), dann am Handy
+ein Fall-Check (TEAM) und ein Quiz mit 12 Fragen zum ganzen Text. Das ZP-Training ist freiwillig.
+Grundlage: Dossier „Glaube als Ressource oder Belastung“ (Pflegias B1 S. 396–399, 412–419, 468–469, 794–795, 803;
+B2 S. 228–231, 752–753, 862–865; Landeslehrplan CE 04–08; BW-Examen; Merkt u. a. 2014, Modul 8) und der
+ETH-Fragenkatalog der mündlichen ZP 2026/27 (R4–R8).
 Aufruf: python3 tools/ab_glaube.py → arbeitsblatt/ILS_Glauben_einschaetzen_AB.docx (+ .pdf)
 QR-Codes entstehen ohne Internet mit assets/qr.js (Node) und werden mit sharp in PNG umgewandelt.
-Grundlage: ETH-Fragenkatalog der mündlichen ZP 2026/27 (R5, R6, R8) und Planungsdokument „Glauben einschätzen – TEAM“.
 """
 import os
 import subprocess
@@ -58,8 +62,109 @@ def schreiblinien(d, zeilen):
     return f'<w:p>{d.ppr(60, 60)}{d._run(" ".join(["_" * 56] * zeilen), 16, False, False, "000000")}</w:p>'
 
 
+def fachtext(d):
+    """Der Fachtext (Seite 2–3). Einfache Sprache, Sie-Form, Fachbegriffe nach Pflegias."""
+    d.h1("Fachtext: Glaube in der Pflege – Kraftquelle oder Last?", page_break=True)
+    d.p("Was hilft Ihnen, wenn es Ihnen richtig schlecht geht? Manche sagen: meine Familie. Andere sagen: Musik, Sport "
+        "oder ein Spaziergang. Viele Menschen sagen auch: **mein Glaube**. Pflegefachpersonen wollen wissen, was einem "
+        "Menschen hilft – und ob ihm sein Glaube hilft oder schadet.", after=60)
+
+    d.h2("1  Glaube als Ressource", before=100)
+    d.p("**Ressourcen** sind alle Kräfte, die einem Menschen helfen, gesund zu bleiben oder wieder gesund zu werden. "
+        "**Innere Ressourcen** liegen im Menschen selbst, z. B. Hoffnung, Mut oder Vertrauen. **Äußere Ressourcen** kommen "
+        "aus seinem Umfeld, z. B. Familie, Freunde oder die Hausärztin. Der Glaube kann beides sein: Das Vertrauen auf Gott "
+        "ist eine innere Ressource. Die Gemeinde und der Besuch von Pfarrerin oder Imam sind äußere Ressourcen. "
+        "Pflegefachpersonen erfassen Ressourcen in der Pflegeanamnese und nutzen sie in der Pflegeplanung.", after=60)
+
+    d.h2("2  Hilfe oder Last? Die drei Ebenen der Bewältigung", before=100)
+    d.p("Wer krank wird, muss mit der Krankheit fertig werden. Das Fachwort dafür ist **Bewältigung** (Coping). "
+        "Sie geschieht auf drei Ebenen: Einstellung, Gefühle und Verhalten. Auf jeder Ebene kann der Glaube helfen – oder belasten:", after=60, keep=True)
+    w = [1700, 3680, 3680]
+    kopf = "".join(d.cell(d.p_xml(t, bold=True, size=10, keep=True), b, f) for t, b, f in
+                   zip(["Ebene", "So hilft der Glaube 💪", "So belastet der Glaube ⚠️"], w, ["D9E2F3", "E2F0D9", "FDECEA"]))
+    zeilen = [
+        ("Einstellung (Denken)", "Der Mensch deutet seine Lage hoffnungsvoll: „Gott ist bei mir. Ich bin nicht allein.“",
+         "Er deutet seine Krankheit als **Strafe Gottes**. Diese Deutung beeinflusst, ob er Hilfe und Behandlung annimmt."),
+        ("Gefühle (Fühlen)", "Er findet **Trost**, Ruhe, Geborgenheit und Hoffnung.",
+         "Er hat **Angst** vor Gott oder starke **Schuldgefühle**."),
+        ("Verhalten (Handeln)", "Er betet, zündet eine Kerze an, hört einen Gottesdienst oder bekommt Besuch aus seiner Gemeinde.",
+         "Er lässt Medikamente weg, weil er nur auf Gott vertraut. Oder er tut etwas nur, weil Familie oder Gemeinde **Druck** machen."),
+    ]
+    reihen = [kopf] + ["".join([d.cell(d.p_xml(a, bold=True, size=10), w[0], "FFFFFF", "center"),
+                                d.cell(d.p_xml(b, size=10), w[1], "FFFFFF", "center"),
+                                d.cell(d.p_xml(c, size=10), w[2], "FFFFFF", "center")]) for a, b, c in zeilen]
+    d.add(d.table_xml(reihen, w, "8EAADB", 6, header_row=True))
+    d.p("Rituale wie Gebet, Segen oder eine Kerze geben Halt – wie ein Geländer an der Treppe. Wie Beten auf Körper und "
+        "Seele wirkt und welche Gottesbilder Angst machen können, wissen Sie schon aus dem ersten Ausbildungsjahr.",
+        size=10, before=60, after=60)
+
+    d.h2("3  Glaube und Medizin – meistens kein Widerspruch", before=100)
+    d.p("Die großen Religionen schützen die Gesundheit. Im **Judentum** geht das Leben vor: Gebote dürfen ausgesetzt werden, "
+        "wenn es medizinisch nötig ist. Im **Islam**, im Judentum und in der **katholischen Kirche** müssen kranke Menschen "
+        "nicht fasten. Muslime dürfen im Liegen beten, wenn sie nicht aufstehen können. Will ein Mensch trotzdem etwas tun, das seiner "
+        "Gesundheit schadet, beraten Pflegende ihn, informieren die Ärztin und bieten auf Wunsch ein Gespräch mit Pfarrerin "
+        "oder Imam an. Die Entscheidung trifft der Mensch selbst.", after=60)
+
+    d.h2("4  Genau hinschauen", before=100)
+    d.add(d.list_xml([
+        "**Nicht vom Etikett ausgehen:** „Katholisch“ im Stammblatt sagt nicht, was ein Mensch glaubt und braucht. Fragen Sie nach.",
+        "**Klagen ist erlaubt:** „Warum gerade ich?“ – so fragen auch gläubige Menschen. Schon die Bibel kennt Klagegebete. "
+        "Eine Belastung ist es erst, wenn Angst und Schuld bleiben.",
+        "**Mitentscheiden ist kein Druck:** Wer seine Familie bewusst mitentscheiden lässt, hat selbst entschieden. "
+        "Druck ist es, wenn andere gegen seinen Willen bestimmen.",
+        "**Oft ist es beides:** Der Glaube kann trösten und zugleich Angst machen. Prüfen Sie deshalb alle vier Fragen (Abschnitt 7).",
+    ], "bullet"))
+
+    d.h2("5  Was Pflegende tun", before=140)
+    d.add(d.list_xml([
+        "**Haltung:** offen und wertschätzend – egal, ob Sie selbst glauben. Sie drängen niemandem Ihre Meinung auf.",
+        "**Erfassen:** Konfession, Gewohnheiten und Wünsche in Pflegeanamnese, Biografie und SIS (Themenfeld „Leben in "
+        "sozialen Beziehungen“). Fragen Sie z. B.: „Was gibt Ihnen Kraft?“ oder „Welche Rituale sind Ihnen wichtig?“",
+        "**Stärken:** Ruhe und Zeit zum Beten einplanen, religiöse Gegenstände in Reichweite legen (z. B. Kreuz, Rosenkranz, "
+        "Koran), Seelsorge oder Imam anbieten, den Gottesdienst ermöglichen.",
+        "**Bei Belastung:** zuhören und aushalten, den Glauben nicht abwerten, nicht streiten, Seelsorge anbieten, im Team "
+        "besprechen. Ist die Gesundheit in Gefahr, informieren Sie die Ärztin.",
+        "**Recht:** Nach der Pflege-Charta (Artikel 7) darf jeder pflegebedürftige Mensch seine Religion ausüben.",
+    ], "bullet"))
+
+    d.h2("6  Und Menschen ohne Religion?", before=140)
+    d.p("Auch wer nicht religiös ist, sucht Sinn und Halt. Man nennt das **Spiritualität**. Fragen Sie: „Was gibt Ihnen "
+        "Trost und Kraft?“ Das können z. B. die Familie, Musik, die Natur oder ein Haustier sein – auch das sind Ressourcen.",
+        after=60)
+
+    d.h2("7  Das Werkzeug: die vier Fragen (TEAM)", before=100)
+    d.p("Mit vier Fragen schätzen Pflegefachpersonen ein, ob der Glaube eher eine **Ressource** oder eine **Belastung** ist. "
+        "Das Merkwort heißt **TEAM**:", after=60, keep=True)
+    w2 = [2500, 3280, 3280]
+    kopf = "".join(d.cell(d.p_xml(t, bold=True, size=10, keep=True), b, f) for t, b, f in
+                   zip(["Die Frage", "Ressource, wenn …", "Belastung, wenn …"], w2, ["D9E2F3", "E2F0D9", "FDECEA"]))
+    team = [
+        ("T – Trost", "Gibt er Trost und Kraft?", "er beruhigt und Hoffnung gibt", "er keinen Halt mehr gibt"),
+        ("E – Entscheidung", "Entscheidet der Mensch selbst?", "er den Glauben frei lebt", "andere gegen seinen Willen Druck machen"),
+        ("A – Angst", "Macht er Angst oder Schuld?", "er Angst nimmt, z. B. vor dem Sterben", "er Angst vor Strafe oder Schuldgefühle macht"),
+        ("M – Medizin", "Passt er zur medizinischen Behandlung?", "Glaube und Behandlung zusammenpassen",
+         "er von Medikamenten oder der Ärztin abhält"),
+    ]
+    reihen = [kopf] + ["".join([d.cell(d.p_xml(f"**{a}**: {b}", size=10), w2[0], "FFFFFF", "center"),
+                                d.cell(d.p_xml(c, size=10), w2[1], "FFFFFF", "center"),
+                                d.cell(d.p_xml(e, size=10), w2[2], "FFFFFF", "center")]) for a, b, c, e in team]
+    d.add(d.table_xml(reihen, w2, "8EAADB", 6, header_row=True))
+    d.p("Vier der acht Prüffragen aus „Heilmittel oder Rauschgift?“ stecken darin: Zweck (T), Abhängigkeit (E), "
+        "Nebenwirkungen (A), Wechselwirkungen (M).", size=9, color="404040", before=40, after=60)
+    zp = (d.p_xml("❗ So antworten Sie in der mündlichen Zwischenprüfung", bold=True, after=20, keep=True)
+          + d.p_xml("Die Prüferin sagt nicht „TEAM“. Sie fragt z. B.: „Beurteilen Sie mit einer der vier Fragen, ob der Glaube für "
+                    "Frau … eine Ressource oder eine Belastung ist.“ Volle Punkte: **Urteil** + **passende Frage** + **Begründung aus dem Fall**.",
+                    size=10, after=20, keep=True)
+          + d.p_xml("__Beispiel:__ „Für Herrn L. ist der Glaube eher eine **Ressource**. Er gibt ihm **Trost und Kraft (T)**: "
+                    "Nach dem Rosenkranz schläft er ruhig ein.“", size=10, after=0))
+    d.box(zp, fill="FFF4E8", border_color="B4572A", border_sz=8)
+    d.p("**Wortspeicher:** Ressource = Kraftquelle · bewältigen = mit etwas fertig werden · Seelsorge = Begleitung durch "
+        "Pfarrerin, Pfarrer, Imam oder Seelsorgerin · abwerten = schlechtmachen · Spiritualität = Suche nach Sinn und Halt",
+        size=9, before=60)
+
+
 def build():
-    qr = qr_codes(["", "1/", "2/", "3/", "abschluss/"])
+    qr = qr_codes(["", "1/", "abschluss/"])
     d = Doc(VORLAGE / "ab_vorlage_kbs.docx", BUILD / "docx")
     d.header_replace = {
         "3BFP2 | KB I | Lo / ": "3BFP2 | ETH | ",
@@ -73,135 +178,51 @@ def build():
                          f"bis **{FRIST}**. Ihre Lehrkraft sieht in der App, wer fertig ist.", after=0))
     d.box(wichtig, fill="FDECEA", border_color="C00000", border_sz=12)
     d.box(
-        d.p_xml("So bearbeiten Sie diesen ILS-Auftrag (ca. 45 Minuten)", bold=True, after=60)
+        d.p_xml("So bearbeiten Sie diesen ILS-Auftrag (ca. 35 Minuten)", bold=True, after=60)
         + d.list_xml([
             "Scannen Sie den QR-Code **Start** und melden Sie sich an: Klasse antippen, Namen antippen, Geburtstag. "
             "Haben Sie sich schon bei einem anderen ILS angemeldet, sind Sie auf dem gleichen Handy noch angemeldet.",
-            "Lesen Sie einen Abschnitt auf diesem Arbeitsblatt. Scannen Sie dann den QR-Code der **Übung** und lösen Sie die Aufgaben am Handy.",
-            "Ihre Lehrkraft sieht automatisch, welche Übungen Sie erledigt haben.",
-            "In Übung 3 schreiben Sie eine kurze Antwort selbst – in den Kasten **ZP-Training**.",
-            "Zum Schluss machen Sie das **Abschlussquiz**. Es wird erst freigeschaltet, wenn alle Übungen erledigt sind.",
+            "Lesen Sie den **Fachtext** (Seite 2 und 3) gründlich. Markieren Sie, was Ihnen wichtig ist.",
+            "Machen Sie am Handy den **Fall-Check**: Sie prüfen einen Fall mit den vier Fragen.",
+            "Zum Schluss machen Sie das **Quiz** mit 12 Fragen zum ganzen Fachtext. "
+            "Es wird erst freigeschaltet, wenn der Fall-Check erledigt ist.",
+            "**Freiwillig:** Im ZP-Training (Seite 4) schreiben Sie eine Prüfungsantwort selbst.",
         ], "decimal")
         + d.p_xml("**Erst lesen, dann tippen:** Bei zu vielen Fehlern gibt es eine Lesepause und neue Aufgaben. "
                   "Ihr Zwischenstand bleibt gespeichert, auch wenn Sie das Handy weglegen.", size=10, before=60)
     )
-    d.qr_task(qr[""], "Start: Anmelden und Übersicht", ["Hier sehen Sie auch jederzeit, welche Übungen Sie schon erledigt haben."], KURZ)
-    d.table(
-        ["Schritt", "Inhalt", "Zeit", "Erledigt"],
-        [
-            ["Start", "Am Handy anmelden", "5 Min.", "☐"],
-            ["Abschnitt 1", "Die TEAM-Fragen  →  Übung 1", "10 Min.", "☐"],
-            ["Abschnitt 2", "Glauben einschätzen  →  Übung 2", "15 Min.", "☐"],
-            ["Abschnitt 3", "ZP-Training  →  Übung 3 und eine kurze Antwort selbst schreiben", "10 Min.", "☐"],
-            ["Abschluss", "Abschlussquiz", "5 Min.", "☐"],
-        ],
-        [1500, 5560, 1000, 1000], size=10,
-    )
+    d.qr_task(qr[""], "Start: Anmelden und Übersicht", ["Hier sehen Sie auch jederzeit, was Sie schon erledigt haben."], KURZ)
+    d.qr_task(qr["1/"], "Fall-Check: Herr Kowalski",
+              ["Nach dem Lesen: ein Fall, Schritt für Schritt mit den vier Fragen geprüft (ca. 10 Minuten)."], f"{KURZ}1/")
+    d.qr_task(qr["abschluss/"], "Quiz: 12 Fragen zum Fachtext",
+              ["Höchstens 3 Fehler. Wird freigeschaltet, wenn der Fall-Check erledigt ist."], f"{KURZ}abschluss/")
     d.p("**Lernziele:** Nach diesem ILS-Auftrag können Sie …", after=40, keep=True)
     d.bullets([
-        "die vier TEAM-Fragen nennen: Trost, Entscheidung, Angst, Medizin,",
-        "mit den TEAM-Fragen beurteilen, ob der Glaube eines Menschen eine Ressource oder eine Belastung ist, und Ihre Antwort begründen,",
-        "eine Prüfungsfrage dazu so beantworten, dass Sie volle Punkte bekommen.",
-    ], after_last=80)
+        "erklären, wie der Glaube einem Menschen helfen und wie er ihn belasten kann,",
+        "mit den vier Fragen (TEAM) beurteilen, ob der Glaube eher eine Ressource oder eine Belastung ist,",
+        "beschreiben, was Pflegende tun – wenn der Glaube hilft und wenn er belastet.",
+    ])
 
-    # ================================================================ Abschnitt 1
-    d.h2("Abschnitt 1: Die TEAM-Fragen", before=200)
-    info = (d.p_xml("📖 Infotext: Glaube – Ressource oder Belastung?", bold=True, size=12, after=60, keep=True)
-            + d.p_xml("Der Glaube kann einem Menschen **helfen** – dann ist er eine **Ressource** (eine Kraftquelle). "
-                      "Er kann ihm aber auch **schaden** – dann ist er eine **Belastung**. Pflegende schätzen das mit vier Fragen ein. "
-                      "Das Merkwort heißt **TEAM**:", after=60))
-    zeilen = [
-        ("T – Trost", "Gibt der Glaube **Trost und Kraft**?", "„Wenn ich bete, werde ich ruhig.“ → Ressource"),
-        ("E – Entscheidung", "**Entscheidet** der Mensch **selbst**? Oder machen andere Druck, z. B. Familie oder Gemeinde?",
-         "„Mein Sohn sagt, ich muss jeden Tag in die Kirche.“ → Belastung"),
-        ("A – Angst", "Macht der Glaube **Angst** oder **Schuldgefühle**?", "„Gott straft mich mit dieser Krankheit.“ → Belastung"),
-        ("M – Medizin", "Passt der Glaube zur **medizinischen Behandlung**? Oder hält er davon ab?",
-         "„Zur Ärztin gehe ich nicht. Beten hilft mehr als Medizin.“ → Belastung"),
-    ]
-    breiten = [1900, 3700, 3220]
-    kopf = "".join(d.cell(d.p_xml(t, bold=True, size=10, keep=True), w, "D9E2F3") for t, w in zip(["", "Die Frage", "Beispiel"], breiten))
-    reihen = [kopf] + ["".join([d.cell(d.p_xml(a, bold=True, size=12), breiten[0], "FFFFFF", "center"),
-                                d.cell(d.p_xml(b, size=10), breiten[1], "FFFFFF", "center"),
-                                d.cell(d.p_xml(c, size=10, italic=True), breiten[2], "FFFFFF", "center")]) for a, b, c in zeilen]
-    info += d.table_xml(reihen, breiten, "8EAADB", 6, header_row=True)
-    info += d.p_xml("Lernen Sie die Fragen immer in dieser Reihenfolge: **T – E – A – M**.", size=10, before=60)
-    d.box(info, fill="EEF3FA", border_color="2F5496", border_sz=8)
-    d.box(d.p_xml("🔗 **Brücke:** Sie kennen die acht Prüffragen aus „Heilmittel oder Rauschgift?“. Vier davon stecken in TEAM: "
-                  "**Zweck** → T · **Abhängigkeit** → E · **Nebenwirkungen** → A · **Wechselwirkungen** → M. "
-                  "Für die Prüfung reichen die vier TEAM-Fragen.", size=10))
-    d.qr_task(qr["1/"], "Übung 1: Die TEAM-Fragen", ["6 Aufgaben – Merkwort, Reihenfolge und die Brücke zu den Prüffragen."], f"{KURZ}1/")
+    # ================================================================ Seite 2–3: Fachtext
+    fachtext(d)
 
-    # ================================================================ Abschnitt 2
-    d.h2("Abschnitt 2: Glauben einschätzen", before=240)
-    d.p("**So gehen Sie vor:**", after=20, keep=True)
-    d.add(d.list_xml([
-        "Was sagt oder tut der Mensch?",
-        "Welche TEAM-Frage passt?",
-        "Urteil: Ressource oder Belastung – mit einer Begründung aus dem Fall.",
-    ], "decimal"))
-    d.space(4)
-    d.table(["Der Glaube ist eine Ressource – Pflegende …", "Der Glaube ist eine Belastung – Pflegende …"], [[
-        ["unterstützen den Glauben", "planen Ruhe und Zeit zum Beten ein", "bieten einen Besuch der Seelsorge an"],
-        ["hören zu und werten den Glauben **nicht** ab", "bieten einen Besuch der Seelsorge an",
-         "informieren bei Gefahr für die Gesundheit (M) **sofort die Ärztin**"],
-    ]], [4530, 4530], size=10)
-    d.p("**Menschen ohne Religion:** Fragen Sie: „Was gibt Ihnen Trost und Kraft?“ Das kann z. B. die Familie, Musik oder die Natur sein – "
-        "auch das ist eine Ressource.", size=10, after=80)
-
-    chat = (d.p_xml("🏥 Fall: Christin schreibt Jana", bold=True, size=12, after=40, keep=True)
-            + d.p_xml("Sie kennen Christin schon: Nach der Reanimation von Frau Maler hat sie ihrer Freundin Jana viele Nachrichten geschrieben. "
-                      "Christin ist **katholisch**. Ein paar Tage später schreibt sie Jana auch über ihren Glauben:", size=10, after=60, keep=True))
-    nachrichten = [
-        ("Do 19:30", "Gestern war ich in der Kirche und habe eine Kerze für Frau Maler angezündet. Danach war ich ganz ruhig. 🕯️"),
-        ("Fr 23:10", "Vielleicht bestraft Gott mich, weil ich Frau Maler nicht richtig geholfen habe. 😔"),
-        ("Sa 10:15", "Meine Oma sagt, ich muss jetzt jeden Tag beten. Ich will das aber selbst entscheiden."),
-        ("Mo 17:40", "Wegen der Schlafprobleme gehe ich jetzt zu meiner Hausärztin. Der Pfarrer sagt: Ärztin und Beten – beides ist gut. 🙏"),
-    ]
-    cw = [1300, 7520]
-    chat += d.table_xml(["".join([d.cell(d.p_xml(z, size=9, color="595959"), cw[0], "FFFFFF", "center"),
-                                  d.cell(d.p_xml(t, size=10), cw[1], "E2F0D9", "center")]) for z, t in nachrichten], cw, "BFBFBF", 4)
-    chat += d.p_xml("💬 **Leitfrage:** Hilft Christin ihr Glaube – oder belastet er sie?", before=80)
-    d.box(chat, fill="F2F2F2")
-    d.qr_task(qr["2/"], "Übung 2: Glauben einschätzen",
-              ["6 Aufgaben – mit Christins Nachrichten und einer Fallentscheidung zu einer Patientin mit Diabetes."], f"{KURZ}2/")
-
-    # ================================================================ Abschnitt 3
-    d.h2("Abschnitt 3: ZP-Training", before=240)
-    d.p("In der **mündlichen Zwischenprüfung** kann die Prüferin zum Beispiel fragen:", after=20, keep=True)
-    d.bullets([
-        "„Nennen Sie die vier Fragen, mit denen Pflegende prüfen, ob Glaube eine Ressource oder eine Belastung ist.“",
-        "„Eine Patientin sagt: ‚Ich lasse das Insulin weg. Wenn ich fest glaube, macht Gott mich gesund.‘ "
-        "Beurteilen Sie, ob der Glaube hier eine Ressource oder eine Belastung ist.“",
-        "„Beurteilen Sie mit einer der vier Fragen, ob der Glaube für Frau / Herrn … eine Ressource oder eine Belastung ist.“ "
-        "– gemeint ist der Mensch aus Ihrer **praktischen Prüfung**.",
-    ], after_last=60)
-    merke = (d.p_xml("❗ Die Prüferin sagt nicht „TEAM“.", bold=True, after=20, keep=True)
-             + d.p_xml("Sie fragt nach den „vier Fragen“. Dann denken Sie selbst an das Merkwort.", size=10, after=80, keep=True)
-             + d.p_xml("✅ So bekommen Sie volle Punkte:", bold=True, after=20, keep=True)
-             + d.p_xml("**Urteil** (Ressource oder Belastung) + **passende TEAM-Frage** + **Begründung aus dem Fall**", size=10, after=40, keep=True)
-             + d.p_xml("__Beispiel:__ Herr Aydın (80) liest jeden Morgen im Koran. Danach ist er ruhig. → „Für Herrn Aydın ist der Glaube eine "
-                       "**Ressource**. Er gibt ihm **Trost und Kraft (T)**: Nach dem Lesen im Koran ist er ruhig.“", size=10, after=40)
-             + d.p_xml("**Tipp:** Achten Sie in Ihrer praktischen Prüfung auch darauf, welche Rolle der Glaube für Ihren Menschen spielt.",
-                       size=10, after=0))
-    d.add(d.table_xml([d.cell(merke, TABLE_W, "FFFFFF")], [TABLE_W], "000000", 12))
-    d.space(6)
-    d.qr_task(qr["3/"], "Übung 3: ZP-Training",
-              ["5 Aufgaben: Welche Antwort bekommt volle Punkte?", "Danach schreiben Sie selbst eine kurze Antwort (Kasten unten)."], f"{KURZ}3/")
-    kasten = (f'<w:p>{d.ppr(0, 40, keep=True)}{d.image_run(VORLAGE / "icon_stift.png", 0.55)}{d.runs("  ZP-Training", bold=True)}</w:p>'
+    # ================================================================ Seite 4: freiwillig
+    d.h1("Freiwillig: ZP-Training", page_break=True)
+    kasten = (f'<w:p>{d.ppr(0, 40, keep=True)}{d.image_run(VORLAGE / "icon_stift.png", 0.55)}{d.runs("  ZP-Training (freiwillig)", bold=True)}</w:p>'
+              + d.p_xml("Die Prüferin fragt: „Beurteilen Sie mit einer der vier Fragen, ob der Glaube für Frau / Herrn … eher eine "
+                        "Ressource oder eine Belastung ist.“", after=40, keep=True)
               + d.p_xml("Denken Sie an einen Menschen aus Ihrem Praxiseinsatz (nur mit Anfangsbuchstaben, z. B. Frau M.). "
-                        "**Beurteilen Sie** mit einer TEAM-Frage, ob der Glaube für ihn eher eine **Ressource** oder eine **Belastung** ist. "
-                        "Begründen Sie mit einem Beispiel aus seinem Alltag. (Keine Religion? Was gibt ihm Trost und Kraft?)", after=40, keep=True)
-              + d.p_xml("Schreiben Sie 2–3 Sätze. Danach vergleichen Sie am Handy mit der Musterantwort.", size=9, color="404040", after=0, keep=True))
+                        "**Beurteilen Sie** mit einer der vier Fragen, ob der Glaube für ihn eher eine **Ressource** oder eine "
+                        "**Belastung** ist. Begründen Sie mit einem Beispiel aus seinem Alltag. "
+                        "(Keine Religion? Was gibt ihm Trost und Kraft?)", after=40, keep=True)
+              + d.p_xml("Schreiben Sie 2–3 Sätze. Am Ende des Fall-Checks können Sie am Handy mit einer Musterantwort vergleichen.",
+                        size=9, color="404040", after=0, keep=True))
     d.add(d.table_xml([d.cell(kasten, TABLE_W, "FFF4E8")], [TABLE_W], "B4572A", 8, cant_split=True))
     d.add(schreiblinien(d, 20))
-
-    # ================================================================ Abschluss
-    d.h2("Abschluss", before=160)
-    d.qr_task(qr["abschluss/"], "Abschlussquiz",
-              ["Neuer Fall: Frau Hoffmann (84) im Pflegeheim. 8 Fragen, höchstens 2 Fehler.",
-               "Das Quiz wird erst freigeschaltet, wenn alle 3 Übungen erledigt sind."], f"{KURZ}abschluss/")
-    d.p(f"**Rückmeldung gewünscht?** Schicken Sie ein Foto Ihrer Antwort aus dem ZP-Training an **{MAIL}** "
-        f"mit dem Betreff **„ILS Glaube“** (freiwillig).", size=10)
+    d.p(f"**Rückmeldung gewünscht?** Schicken Sie ein Foto Ihrer Antwort an **{MAIL}** "
+        f"mit dem Betreff **„ILS Glaube“** (freiwillig).", size=10, before=80)
+    d.p("**Tipp:** In der Zwischenprüfung fragt die Prüferin nach dem Menschen aus Ihrer **praktischen Prüfung**. "
+        "Achten Sie dort auch darauf, welche Rolle der Glaube für ihn spielt.", size=10)
 
     fuss = d.work / "word/footer1.xml"
     fuss.write_text(fuss.read_text(encoding="utf-8").replace("KB I · Regelkreis &amp; sicheres Handeln · Seite ",
