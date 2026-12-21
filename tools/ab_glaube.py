@@ -82,7 +82,7 @@ ABSCHNITTE = [
         ("Meta-Analyse", "Studie, die viele Einzelstudien statistisch zusammenfasst")]),
 
     ("3  Religiöses Coping", [
-        "Nach dem **transaktionalen Stressmodell** von Lazarus entsteht Stress, wenn ein Mensch ein Ereignis als bedrohlich bewertet "
+        "Nach dem **transaktionalen Stressmodell** von Richard Lazarus entsteht Stress, wenn ein Mensch ein Ereignis als bedrohlich bewertet "
         "(**primäre Bewertung**) und seine Bewältigungsmöglichkeiten als unzureichend einschätzt (**sekundäre Bewertung**). Das folgende "
         "**Coping** setzt auf drei Ebenen an: **Einstellung**, **Gefühle** und **Verhalten**. Religiöses Coping erfasst alle drei: Es "
         "verändert die Bewertung („Ich bin in Gottes Hand“), lindert Angst durch Trost und zeigt sich im Verhalten (Gebet, Rituale).",
@@ -132,7 +132,7 @@ ABSCHNITTE = [
     ("6  Pflegerisches Handeln: Spiritual Care", [
         "**Spiritual Care** ist Aufgabe aller Gesundheitsberufe, nicht allein der Seelsorge. Das Prinzip der Schadensvermeidung umfasst "
         "auch den spirituellen Bereich; der **ICN-Ethikkodex** verpflichtet zur Achtung spiritueller Überzeugungen, und nach **Artikel 7 "
-        "der Pflege-Charta** hat jeder pflegebedürftige Mensch das Recht, seine Religion auszuüben. Leininger zählt im Sunrise-Modell der "
+        "der Pflege-Charta** hat jeder pflegebedürftige Mensch das Recht, seine Religion auszuüben. Madeleine Leininger zählt im Sunrise-Modell der "
         "transkulturellen Pflege religiöse und spirituelle Faktoren zu den Einflüssen auf Gesundheit. Kulturbezogene Checklisten bergen "
         "aber die Gefahr der **Stereotypisierung**: Aus der Konfession folgt nicht, wie ein Mensch glaubt – individuell erfragen statt zuschreiben.",
         ("liste", [

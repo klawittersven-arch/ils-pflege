@@ -2,7 +2,7 @@
 
 Fassung 3 (21.12.2026) nach Svens Rückmeldung: Die SuS lesen einen tiefgehenden Fachtext auf einem DIN-A4-Blatt
 (Vorder- und Rückseite, tools/ab_glaube.py). Am Handy gibt es nur noch ein Lesequiz, das prüft, ob der Text gelesen wurde:
-31 Fragen in 10 Gruppen (je Abschnitt des Textes, darunter viele Begriffsfragen), gezogen werden 10 – aus jeder Gruppe eine –,
+30 Fragen in 10 Gruppen (je Abschnitt des Textes, darunter viele Begriffsfragen), gezogen werden 10 – aus jeder Gruppe eine –,
 in zufälliger Reihenfolge.
 Streng: höchstens 2 Fehler, beim dritten Fehler Lesepause und Neustart mit neuen Fragen.
 Jede Frage ist mit dem Text beantwortbar; die Erklärung nennt den Abschnitt, in dem die Antwort steht.
@@ -16,7 +16,7 @@ ABSCHLUSS = [
      "frage": "Was unterscheidet laut Text <b>Religiosität</b> von Religion?",
      "optionen": ["Sie beschreibt, wie ein einzelner Mensch seinen Glauben tatsächlich lebt.",
                   "Sie ist das gemeinsame System aus Regeln, Ritualen und Glaubensinhalten.",
-                  "Sie ist der weiteste Begriff und besteht auch ganz ohne institutionelle Religion.",
+                  "Sie ist der weiteste Begriff und besteht auch ohne Religion.",
                   "Sie lässt sich zuverlässig an der Konfession im Stammblatt ablesen."], "richtig": 0,
      "erklaerung": "Abschnitt 1: Religion ist das System einer Gemeinschaft, Religiosität der gelebte Glaube des Einzelnen. "
                    "Der weiteste Begriff ist Spiritualität; die Konfession sagt wenig darüber aus."},
@@ -24,18 +24,18 @@ ABSCHLUSS = [
      "aussage": "Nach dem Verständnis der DGP (Deutsche Gesellschaft für Palliativmedizin) haben nur Menschen, die einer Religion "
                 "angehören, spirituelle Bedürfnisse.",
      "richtig": False,
-     "begruendung": {"optionen": ["Spiritualität besteht auch unabhängig von Religion – jeder Mensch hat spirituelle Bedürfnisse.",
-                                  "Spirituelle Bedürfnisse entstehen erst, wenn ein Mensch einer Gemeinde beitritt.",
-                                  "Die DGP bezieht Spiritualität auf Menschen mit einer festen Glaubenspraxis."],
+     "begruendung": {"optionen": ["Spiritualität besteht auch ohne Religion – darum hat jeder Mensch spirituelle Bedürfnisse.",
+                                  "Spirituelle Bedürfnisse entstehen laut DGP erst durch den Beitritt zu einer Gemeinde.",
+                                  "Die DGP bezieht Spiritualität ausdrücklich auf Menschen mit einer festen religiösen Glaubenspraxis."],
                      "richtig": 0},
      "erklaerung": "Abschnitt 1: Spiritualität besteht bewusst oder unbewusst und auch unabhängig von institutioneller Religion. "
                    "Daraus folgt: Jeder Mensch hat spirituelle Bedürfnisse."},
 
     {"typ": "wahl", "gruppe": "begriffe",
      "frage": "Welcher Begriff ist laut Text der <b>weiteste</b>?",
-     "optionen": ["Religion", "Religiosität", "Spiritualität", "Konfession"], "richtig": 2,
+     "optionen": ["Religion", "Religiosität", "Spiritualität", "Religionszugehörigkeit"], "richtig": 2,
      "erklaerung": "Abschnitt 1: Spiritualität ist der weiteste Begriff – sie besteht auch unabhängig von institutioneller Religion. "
-                   "Religion ist das System einer Gemeinschaft, Religiosität der gelebte Glaube, Konfession die Glaubensrichtung."},
+                   "Religion ist das System einer Gemeinschaft, Religiosität der gelebte Glaube des Einzelnen."},
 
     # ---------------------------------------------------------------- Gruppe 2: Palliative Care, Total Pain (Abschnitt 1)
     {"typ": "wahl", "gruppe": "totalpain",
@@ -43,7 +43,7 @@ ABSCHLUSS = [
      "optionen": ["Leiden hat neben der körperlichen immer auch eine spirituelle Dimension.",
                   "Schmerzen sind am Lebensende stärker als in jeder anderen Lebensphase.",
                   "Schmerz wird am Lebensende am ganzen Körper ohne klare Ursache erlebt.",
-                  "Gemeint ist der seelische Schmerz der Angehörigen nach dem Tod eines Menschen."], "richtig": 0,
+                  "Gemeint ist der Schmerz der Angehörigen nach einem Todesfall."], "richtig": 0,
      "erklaerung": "Abschnitt 1: Mit „Total Pain“ beschreibt Cicely Saunders, dass Leiden immer auch eine spirituelle Dimension hat."},
     {"typ": "wahl", "gruppe": "totalpain",
      "frage": "Welchen Rang haben spirituelle Bedürfnisse laut Text in der Palliative Care?",
@@ -57,11 +57,11 @@ ABSCHLUSS = [
     {"typ": "wahl", "gruppe": "totalpain",
      "frage": "Was bedeutet <b>Transzendenz</b> laut Text?",
      "optionen": ["Das, was die Grenzen der Erfahrung übersteigt, z. B. Gott",
-                  "Der Übergang vom Leben in den Tod, wie ihn Sterbende erleben",
-                  "Die Suche nach dem Sinn des eigenen Lebens",
-                  "Die Zugehörigkeit zu einer Glaubensgemeinschaft"], "richtig": 0,
+                  "Wie ein einzelner Mensch seinen Glauben im Alltag lebt",
+                  "Die Bewältigung einer Krise durch Gebet und Rituale",
+                  "Die Zugehörigkeit zu einer Glaubensgemeinschaft und ihren Ritualen"], "richtig": 0,
      "erklaerung": "Abschnitt 1, Randspalte: Transzendenz ist das die Erfahrung Übersteigende, z. B. Gott. "
-                   "Die Sinnsuche nennt die DGP als eigenen Teil der Spiritualität."},
+                   "Wie ein Mensch seinen Glauben lebt, heißt Religiosität; Gebet und Rituale in der Krise sind religiöses Coping."},
 
     # ---------------------------------------------------------------- Gruppe 3: Ressourcen, Salutogenese (Abschnitt 2)
     {"typ": "rf", "gruppe": "ressource",
@@ -69,7 +69,7 @@ ABSCHLUSS = [
                 "eine <b>innere</b> Ressource.",
      "richtig": False,
      "begruendung": {"optionen": ["Innere Ressourcen sind laut Text körperliche Kräfte, der Glaube gehört nicht dazu.",
-                                  "Seelsorge kommt aus dem sozialen Umfeld und wirkt laut Text von außen.",
+                                  "Seelsorge kommt aus dem sozialen Umfeld und wirkt laut Text von außen, wie die Gemeinde.",
                                   "Der Besuch stärkt zwar ihren Glauben, zählt aber laut Text zu den Belastungen."],
                      "richtig": 1},
      "erklaerung": "Abschnitt 2: Äußere Ressourcen stammen aus Umwelt und sozialem Umfeld – Gemeinde und Seelsorge wirken von außen, "
@@ -84,8 +84,8 @@ ABSCHLUSS = [
 
     {"typ": "wahl", "gruppe": "ressource",
      "frage": "Was bedeutet <b>Salutogenese</b> laut Text?",
-     "optionen": ["Entstehung und Erhaltung von Gesundheit", "Entstehung und Verlauf von Krankheiten",
-                  "Lehre vom Heil und Wohl der Seele", "Bewältigung von Stress und Belastung"], "richtig": 0,
+     "optionen": ["Entstehung und Erhaltung von Gesundheit", "Entstehung, Verlauf und Behandlung von Krankheiten",
+                  "Lehre vom Heil der Seele", "Bewältigung von Stress und Belastung"], "richtig": 0,
      "erklaerung": "Abschnitt 2, Randspalte: Salutogenese (lat. salus = Gesundheit) meint die Entstehung und Erhaltung von Gesundheit. "
                    "Antonovsky fragte: „Was hält gesund?“"},
 
@@ -105,11 +105,11 @@ ABSCHLUSS = [
 
     # ---------------------------------------------------------------- Gruppe 5: Stressmodell, Ebenen (Abschnitt 3)
     {"typ": "wahl", "gruppe": "lazarus",
-     "frage": "Wann entsteht nach dem <b>transaktionalen Stressmodell</b> von Lazarus Stress?",
-     "optionen": ["Wenn ein Ereignis objektiv gefährlich ist, ganz gleich, wie es bewertet wird.",
-                  "Wenn ein Ereignis als bedrohlich und die eigenen Möglichkeiten als unzureichend gelten.",
+     "frage": "Wann entsteht nach dem <b>transaktionalen Stressmodell</b> von Richard Lazarus Stress?",
+     "optionen": ["Wenn ein Ereignis objektiv gefährlich ist, ganz gleich, wie der Mensch es selbst bewertet.",
+                  "Wenn ein Ereignis bedrohlich wirkt und die eigenen Möglichkeiten nicht ausreichen.",
                   "Wenn ein Mensch seine Krankheit aus religiösen Gründen als Strafe deutet.",
-                  "Wenn die sekundäre Bewertung ergibt, dass genug Hilfe vorhanden ist."], "richtig": 1,
+                  "Wenn die sekundäre Bewertung ergibt, dass genügend Hilfe und Unterstützung vorhanden sind."], "richtig": 1,
      "erklaerung": "Abschnitt 3: Stress entsteht durch zwei Bewertungen – das Ereignis ist bedrohlich (primäre Bewertung) "
                    "und die eigenen Bewältigungsmöglichkeiten reichen nicht aus (sekundäre Bewertung)."},
     {"typ": "wahl", "gruppe": "lazarus",
@@ -121,7 +121,7 @@ ABSCHLUSS = [
 
     # ---------------------------------------------------------------- Gruppe 6: Pargament, Klage (Abschnitt 3)
     {"typ": "mehrfach", "gruppe": "pargament",
-     "frage": "Was zählt Pargament zum <b>negativen</b> religiösen Coping? Wählen Sie <b>zwei</b> Antworten.",
+     "frage": "Was zählt Kenneth Pargament zum <b>negativen</b> religiösen Coping? Wählen Sie <b>zwei</b> Antworten.",
      "optionen": ["Krankheit als Strafe Gottes deuten",
                   "Sich von Gott verlassen fühlen",
                   "Spirituelle Unterstützung suchen",
@@ -131,16 +131,16 @@ ABSCHLUSS = [
     {"typ": "rf", "gruppe": "pargament",
      "aussage": "Herr H. fragt: „Warum lässt Gott das zu?“ Laut Text zeigt das, dass er seinen Glauben verloren hat.",
      "richtig": False,
-     "begruendung": {"optionen": ["Klage zeigt Glaubensverlust, weil der Mensch Gott damit Vorwürfe macht.",
-                                  "Klage ist kein Glaubensverlust – schon die Klagepsalmen tragen Verzweiflung vor Gott.",
-                                  "Klage zählt laut Pargament wie die Strafdeutung zum negativen religiösen Coping."],
+     "begruendung": {"optionen": ["Klage zeigt einen Glaubensverlust, weil der Mensch Gott damit offen Vorwürfe macht.",
+                                  "Kein Glaubensverlust – schon die Klagepsalmen tragen Verzweiflung vor Gott.",
+                                  "Klage zählt laut Kenneth Pargament wie die Strafdeutung zum negativen religiösen Coping."],
                      "richtig": 1},
      "erklaerung": "Abschnitt 3: Die Klage ist kein Glaubensverlust. Schon die Klagepsalmen der Bibel tragen Verzweiflung vor Gott – "
                    "Klage kann adaptiv, also hilfreich sein."},
 
     {"typ": "wahl", "gruppe": "pargament",
      "frage": "Was bezeichnet der Text als <b>spirituellen Schmerz</b> (spiritual distress)?",
-     "optionen": ["Der Mensch fühlt sich von Gott verlassen, Sinn und Hoffnung zerbrechen.",
+     "optionen": ["Er fühlt sich von Gott verlassen, Sinn und Hoffnung zerbrechen.",
                   "Körperliche Schmerzen, die durch Beten und Rituale gelindert werden.",
                   "Die Trauer der Angehörigen, wenn ein gläubiger Mensch stirbt.",
                   "Schuldgefühle, weil religiöse Regeln wie das Fasten gebrochen werden."], "richtig": 0,
@@ -165,14 +165,14 @@ ABSCHLUSS = [
      "optionen": ["Im Islam gilt Krankheit als Ausdruck göttlichen Zorns – das entspricht ihrer Lehre.",
                   "Im Islam gilt Krankheit als Prüfung, nicht als Zorn – Seelsorge kann entlasten.",
                   "Ihre Religion verbietet Bluttransfusionen – die Ärztin muss das respektieren.",
-                  "Die Strafdeutung ist adaptiv, weil sie dem Leiden einen Sinn gibt."], "richtig": 1,
+                  "Die Strafdeutung ist adaptiv, weil sie dem Leiden einen Sinn und eine Ordnung gibt."], "richtig": 1,
      "erklaerung": "Abschnitt 4: Die Religionen weisen die Deutung als Strafe überwiegend zurück. Im Islam gilt Krankheit als "
                    "Prüfung; Gläubige sollen medizinische Hilfe annehmen. Ein Gespräch mit der Seelsorge kann entlasten."},
 
     {"typ": "wahl", "gruppe": "deutung",
      "frage": "Welche Frage steht hinter dem Begriff <b>Theodizee</b>?",
      "optionen": ["Wie kann ein guter Gott Leid zulassen?", "Gibt es ein Leben nach dem Tod?",
-                  "Wie lässt sich die Existenz Gottes beweisen?", "Wie soll der Mensch zu Gott beten?"], "richtig": 0,
+                  "Lässt sich Gottes Existenz beweisen?", "Wie soll der Mensch zu Gott beten?"], "richtig": 0,
      "erklaerung": "Abschnitt 4: Hinter vielen Krankheitsdeutungen steht die Theodizee-Frage: Wie kann ein guter Gott Leid zulassen?"},
     {"typ": "wahl", "gruppe": "deutung",
      "frage": "Was bedeutet <b>Adhärenz</b> laut Text?",
@@ -186,8 +186,8 @@ ABSCHLUSS = [
     # ---------------------------------------------------------------- Gruppe 8: Wenn Glaube belastet (Abschnitt 5)
     {"typ": "wahl", "gruppe": "belastung",
      "frage": "Ein einwilligungsfähiger Zeuge Jehovas lehnt eine Bluttransfusion ab. Was gilt laut Text?",
-     "optionen": ["Die Ärztin darf transfundieren, weil das Leben Vorrang hat.",
-                  "Das Familiengericht muss vorher über die Ablehnung entscheiden.",
+     "optionen": ["Die Ärztin darf transfundieren, weil Leben Vorrang hat.",
+                  "Das Familiengericht muss zuerst darüber entscheiden.",
                   "Er darf ablehnen; eine Transfusion wäre Körperverletzung.",
                   "Die Ärztin entscheidet nach dem Prinzip der Fürsorge."], "richtig": 2,
      "erklaerung": "Abschnitt 5: Ein einwilligungsfähiger Erwachsener darf jede Behandlung ablehnen; eine Transfusion gegen seinen "
@@ -212,7 +212,7 @@ ABSCHLUSS = [
      "frage": "Frau K. entscheidet über ihre Behandlung bewusst gemeinsam mit ihren Kindern. Was sagt der Text dazu?",
      "optionen": ["Nach dem relationalen Autonomieverständnis ist sie nicht fremdbestimmt.",
                   "Das ist Paternalismus, weil die Familie für sie mitentscheidet.",
-                  "Ihr fehlt die Einwilligungsfähigkeit, weil sie nicht allein entscheidet.",
+                  "Ihr fehlt die Einwilligungsfähigkeit, weil andere mitreden.",
                   "Das verletzt ihr Recht auf Autonomie nach Beauchamp und Childress."], "richtig": 0,
      "erklaerung": "Abschnitt 5: Nach dem relationalen Autonomieverständnis ist nicht fremdbestimmt, wer bewusst gemeinsam mit der "
                    "Familie entscheidet. Problematisch ist erst Druck gegen den eigenen Willen."},
@@ -220,14 +220,14 @@ ABSCHLUSS = [
     # ---------------------------------------------------------------- Gruppe 9: Spiritual Care (Abschnitt 6)
     {"typ": "wahl", "gruppe": "spiritualcare",
      "frage": "Wofür steht das <b>„I“</b> in der spirituellen Anamnese SPIR?",
-     "optionen": ["Information der Angehörigen", "Integration ins Krankheitserleben",
-                  "Imam oder Pfarrer einbeziehen", "Individuelle Essenswünsche"], "richtig": 1,
+     "optionen": ["Information der An- und Zugehörigen", "Integration ins Krankheitserleben",
+                  "Imam oder Pfarrer einbeziehen", "Individuelle Ernährungsgewohnheiten"], "richtig": 1,
      "erklaerung": "Abschnitt 6: SPIR steht für Spiritualität, Platz in einer Gemeinschaft, Integration ins Krankheitserleben "
                    "und Rolle der Behandelnden."},
     {"typ": "wahl", "gruppe": "spiritualcare",
      "frage": "Wovor warnt der Text bei kulturbezogenen Checklisten?",
      "optionen": ["Vor Stereotypisierung: Aus der Konfession folgt nicht, wie jemand glaubt.",
-                  "Vor dem Sunrise-Modell, weil Leininger Religion nicht berücksichtigt.",
+                  "Vor dem Sunrise-Modell, weil Madeleine Leininger Religion nicht berücksichtigt.",
                   "Vor Datenschutzproblemen, weil Religion zu den besonders sensiblen Daten zählt.",
                   "Vor doppeltem Aufwand, weil die SIS religiöse Wünsche bereits vollständig erfasst."], "richtig": 0,
      "erklaerung": "Abschnitt 6: Checklisten bergen die Gefahr der Stereotypisierung. Aus der Konfession folgt nicht, wie ein Mensch "
@@ -235,13 +235,13 @@ ABSCHLUSS = [
 
     {"typ": "wahl", "gruppe": "spiritualcare",
      "frage": "Welche Haltung meint der Text mit <b>Ambiguitätstoleranz</b>?",
-     "optionen": ["Mehrdeutiges und Widersprüche aushalten können", "Andere Religionen gleichwertig respektieren",
-                  "Den eigenen Glauben nicht zum Maßstab machen", "Eigene Gefühle in der Begleitung zurückhalten"], "richtig": 0,
+     "optionen": ["Mehrdeutiges und Widersprüche aushalten können", "Andere Religionen respektieren",
+                  "Den eigenen Glauben nicht zum Maßstab für andere machen", "Eigene Gefühle in der Begleitung zurückhalten"], "richtig": 0,
      "erklaerung": "Abschnitt 6: Zur Haltung gehört, Mehrdeutiges auszuhalten (Ambiguitätstoleranz, lat. ambiguitas = Mehrdeutigkeit)."},
     {"typ": "wahl", "gruppe": "spiritualcare",
      "frage": "Wessen Aufgabe ist <b>Spiritual Care</b> laut Text?",
      "optionen": ["Aufgabe aller Gesundheitsberufe", "Aufgabe der Klinikseelsorge",
-                  "Aufgabe der Palliativmedizin", "Aufgabe der Angehörigen und Gemeinde"], "richtig": 0,
+                  "Aufgabe der Palliativmedizin", "Aufgabe der Gemeinde"], "richtig": 0,
      "erklaerung": "Abschnitt 6: Spiritual Care ist Aufgabe aller Gesundheitsberufe, nicht allein der Seelsorge."},
 
     # ---------------------------------------------------------------- Gruppe 10: TEAM für die Zwischenprüfung (Kasten)
@@ -251,11 +251,4 @@ ABSCHLUSS = [
                   "A – Macht er Angst oder Schuld?", "M – Passt er zur Behandlung?"], "richtig": 1,
      "erklaerung": "Kasten „Für die mündliche Zwischenprüfung“: Ruhe und Geborgenheit nach dem Gebet zeigen, dass der Glaube "
                    "Trost und Kraft gibt (T) – eher eine Ressource."},
-    {"typ": "wahl", "gruppe": "team",
-     "frage": "Wie sieht laut Text eine vollständige Antwort in der Zwischenprüfung aus?",
-     "optionen": ["Alle vier Fragen aufzählen, ohne den Fall zu nennen",
-                  "Die Religion nennen und ein passendes Ritual beschreiben",
-                  "Urteil, passende Frage und Begründung aus dem Fall",
-                  "Das Urteil „Ressource“ oder „Belastung“ mit einer Definition"], "richtig": 2,
-     "erklaerung": "Kasten „Für die mündliche Zwischenprüfung“: Volle Punkte gibt es für Urteil + passende Frage + Begründung aus dem Fall."},
 ]
