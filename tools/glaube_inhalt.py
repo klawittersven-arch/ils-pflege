@@ -21,7 +21,8 @@ ABSCHLUSS = [
      "erklaerung": "Abschnitt 1: Religion ist das System einer Gemeinschaft, Religiosität der gelebte Glaube des Einzelnen. "
                    "Der weiteste Begriff ist Spiritualität; die Konfession sagt wenig darüber aus."},
     {"typ": "rf", "gruppe": "begriffe",
-     "aussage": "Nach dem Verständnis der DGP haben nur Menschen, die einer Religion angehören, spirituelle Bedürfnisse.",
+     "aussage": "Nach dem Verständnis der DGP (Deutsche Gesellschaft für Palliativmedizin) haben nur Menschen, die einer Religion "
+                "angehören, spirituelle Bedürfnisse.",
      "richtig": False,
      "begruendung": {"optionen": ["Spiritualität besteht auch unabhängig von Religion – jeder Mensch hat spirituelle Bedürfnisse.",
                                   "Spirituelle Bedürfnisse entstehen erst, wenn ein Mensch einer Gemeinde beitritt.",
