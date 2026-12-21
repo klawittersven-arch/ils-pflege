@@ -197,6 +197,8 @@ nichts dauerhaft gespeichert: Fortschritt und Zwischenstand stehen nur in diesem
 beim Schließen weg. Oben steht eine gelbe Leiste „Vorschau für Lehrkräfte“ mit „Vorschau beenden“. Der Modus gilt im
 selben Tab auch für die weiteren Seiten (Übungen, Abschlussquiz). Wer einen QR-Code scannt, öffnet einen neuen Tab
 ohne `?vorschau` – für die SuS ändert sich nichts. Die Lehrkraft-Tabelle zeigt in der Vorschau nichts an.
+Mit `?vorschau&alle` an einer Übungs- oder Quizseite (z. B. `glaube/abschluss/?vorschau&alle`) laufen alle Aufgaben des Pools
+in Pool-Reihenfolge durch – Fehler werden gezählt, aber ohne Neustart (Testdurchlauf für Lehrkräfte).
 
 ### Glaube als Ressource oder Belastung (ETH, Dezember 2026)
 

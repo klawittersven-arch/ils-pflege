@@ -27,7 +27,8 @@
      luecke    text mit {{Lösungswort}}, extra [Ablenker], optional tausch [[Wort, Wort]] (Reihenfolge egal)
      bild      svg (mit data-ziel="…"), ziele [{ id, frage, name }], namen { id: 'Name' } für weitere Stellen
      dialog    stil 'fall'|'chat', knoten [{ sprecher, text, frage, optionen [{ t, richtig, rueck }] }]
-   Zwischenstand (aktuelle Aufgabe, Fehler, Lesepause) bleibt auf dem Gerät gespeichert. */
+   Zwischenstand (aktuelle Aufgabe, Fehler, Lesepause) bleibt auf dem Gerät gespeichert.
+   Testdurchlauf für Lehrkräfte: „?vorschau&alle“ zeigt alle Aufgaben des Pools (ohne Neustart bei Fehlern). */
 const ILSLern = (() => {
   'use strict';
   const el = ILS.el;
@@ -399,6 +400,10 @@ const ILSLern = (() => {
   /* ---------- Übung ---------- */
   function uebung(cfg0) {
     const cfg = { ...STANDARD, ...cfg0 };
+    // Testdurchlauf für Lehrkräfte („?vorschau&alle“, nur in der Vorschau): alle Aufgaben des Pools in der Reihenfolge
+    // des Pools, Antworten wie bei den SuS gemischt; Fehler werden gezählt, führen aber nicht zum Neustart.
+    const alle = !!K.vorschau && /[?&]alle\b/.test(location.search);
+    if (alle) Object.assign(cfg, { ziehen: cfg.pool.length, mischen: false, fehlerMax: 9999 });
     const { oben, info, inhalt } = K.rahmen(cfg);
     const a = K.auftrag(cfg.ils);
     const schritt = a && a.schritte.find((s) => s.id === cfg.schritt);
@@ -407,7 +412,7 @@ const ILSLern = (() => {
     let S = null;
     let uhr = null;
 
-    const schluessel = () => `ils-lern|${K.werIst(K.konto()) || 'gast'}|${cfg.ils}|${cfg.schritt}`;
+    const schluessel = () => `ils-lern|${K.werIst(K.konto()) || 'gast'}|${cfg.ils}|${cfg.schritt}${alle ? '|alle' : ''}`;
     const sichern = () => speicher.schreiben(schluessel(), S);
     const neu = () => ({ sig, phase: 'start', ziehung: [], i: 0, fehler: 0, zuSchnell: 0, fehlerfrei: 0, themen: [],
       neustarts: 0, zuSchnellGesamt: 0, pauseBis: 0, grund: '', schreibenAb: 0, selbst: null, selbstMax: null, gemeldet: false });
@@ -416,6 +421,7 @@ const ILSLern = (() => {
     const titelKarte = (titel, ...kinder) => el('div', { class: 'card lern-start' }, el('div', { class: 'q-text' }, titel), ...kinder);
 
     function herzen() {
+      if (alle) return el('span', { class: 'herzen', title: 'Testdurchlauf ohne Neustart' }, `🧪 Fehler: ${S.fehler}`);
       const rest = Math.max(0, cfg.fehlerMax - S.fehler);
       return el('span', { class: 'herzen', title: `noch ${rest} Fehler erlaubt` },
         '❤️'.repeat(rest) + '🤍'.repeat(cfg.fehlerMax - rest));
@@ -461,7 +467,11 @@ const ILSLern = (() => {
     }
 
     function startZeigen() {
-      const regeln = [
+      const regeln = alle ? [
+        `🧪 Testdurchlauf für Lehrkräfte: alle ${n} Aufgaben des Pools, in der Reihenfolge des Pools (die SuS bekommen ${Math.min(cfg0.ziehen || STANDARD.ziehen, n)} davon${cfg0.mischen ? ' in zufälliger Reihenfolge' : ''}). Die Antworten sind wie bei den SuS gemischt.`,
+        'Fehler werden oben gezählt, führen hier aber nicht zum Neustart. Die Tempo-Warnungen sind wie bei den SuS.',
+        'Nichts wird gespeichert oder übertragen.'
+      ] : [
         `Sie bekommen ${n} Aufgaben, eine nach der anderen. Nach jeder Antwort sehen Sie sofort, ob sie stimmt.`,
         `Sie dürfen höchstens ${cfg.fehlerMax} Fehler machen (❤️). Beim ${cfg.fehlerMax + 1}. Fehler gibt es eine Lesepause von ${cfg.pauseSek >= 120 ? Math.round(cfg.pauseSek / 60) + ' Minuten' : cfg.pauseSek + ' Sekunden'} – danach starten Sie mit neuen Aufgaben von vorn.`,
         `Lesen Sie jede Aufgabe in Ruhe. Richtige Antworten zählen immer – auch wenn Sie schnell lesen. Wer aber schneller tippt, als man lesen kann, oder schnell danebenliegt (Raten), bekommt eine Warnung – nach ${cfg.zuSchnellMax} Warnungen gibt es eine Lesepause von ${cfg.tempoPauseSek} Sekunden, danach geht es weiter.`,
