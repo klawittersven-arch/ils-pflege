@@ -88,8 +88,8 @@ ABSCHLUSS = [
                    "und die eigenen Bewältigungsmöglichkeiten reichen nicht aus (sekundäre Bewertung)."},
     {"typ": "wahl", "gruppe": "lazarus",
      "frage": "Herr D. betet jeden Abend den Rosenkranz. Auf welcher <b>Ebene</b> wirkt dieses religiöse Coping laut Text?",
-     "optionen": ["einstellungsbezogen", "emotionsbezogen", "verhaltensbezogen", "problemorientiert"], "richtig": 2,
-     "erklaerung": "Abschnitt 3: Coping wirkt einstellungs-, emotions- und verhaltensbezogen. Gebet und Rituale zeigen sich im Verhalten."},
+     "optionen": ["Einstellung", "Gefühle", "Verhalten", "Problemlösung"], "richtig": 2,
+     "erklaerung": "Abschnitt 3: Coping setzt auf den Ebenen Einstellung, Gefühle und Verhalten an. Gebet und Rituale zeigen sich im Verhalten."},
 
     # ---------------------------------------------------------------- Gruppe 6: Pargament, Klage (Abschnitt 3)
     {"typ": "mehrfach", "gruppe": "pargament",

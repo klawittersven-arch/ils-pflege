@@ -73,7 +73,7 @@ ABSCHNITTE = [
         "**Innere Ressourcen** sind Fähigkeiten und Grundhaltungen wie Hoffnung oder Selbstvertrauen, **äußere Ressourcen** stammen aus "
         "Umwelt und sozialem Umfeld. Glaube kann beides sein: Gottvertrauen und Gebet wirken von innen, Gemeinde und Seelsorge von außen.",
         "Aaron Antonovsky fragte in seinem Modell der **Salutogenese** nicht „Was macht krank?“, sondern „Was hält gesund?“. Zentral ist "
-        "das **Kohärenzgefühl** mit den Komponenten **Verstehbarkeit**, **Handhabbarkeit** und **Sinnhaftigkeit** – die wichtigste. Zu den "
+        "das **Kohärenzgefühl** mit den Komponenten **Verstehbarkeit**, **Handhabbarkeit** und **Sinnhaftigkeit**, die er für die wichtigste hielt. Zu den "
         "**generalisierten Widerstandsressourcen** zählte er neben materiellen und sozialen Faktoren auch Weltanschauung und Religion. "
         "Ein Glaube, der dem Leiden einen Sinn gibt, stärkt vor allem die Sinnhaftigkeit. Meta-Analysen zeigen einen schwachen positiven "
         "Zusammenhang zwischen Religiosität bzw. Spiritualität und psychischer Gesundheit – im Durchschnitt, nicht bei jedem Menschen.",
@@ -84,7 +84,7 @@ ABSCHNITTE = [
     ("3  Religiöses Coping", [
         "Nach dem **transaktionalen Stressmodell** von Lazarus entsteht Stress, wenn ein Mensch ein Ereignis als bedrohlich bewertet "
         "(**primäre Bewertung**) und seine Bewältigungsmöglichkeiten als unzureichend einschätzt (**sekundäre Bewertung**). Das folgende "
-        "**Coping** wirkt auf drei Ebenen – **einstellungs-, emotions- und verhaltensbezogen**. Religiöses Coping erfasst alle drei: Es "
+        "**Coping** setzt auf drei Ebenen an: **Einstellung**, **Gefühle** und **Verhalten**. Religiöses Coping erfasst alle drei: Es "
         "verändert die Bewertung („Ich bin in Gottes Hand“), lindert Angst durch Trost und zeigt sich im Verhalten (Gebet, Rituale).",
         "Der Religionspsychologe Kenneth **Pargament** unterscheidet **positives** und **negatives religiöses Coping**. Positiv sind etwa "
         "die wohlwollende religiöse Neudeutung der Situation, die Suche nach spiritueller Unterstützung, die Zusammenarbeit mit Gott "
@@ -121,7 +121,7 @@ ABSCHNITTE = [
         "Prinzipien **Recht auf Autonomie** und **Fürsorge** nach Beauchamp und Childress in Spannung; schlägt Fürsorge in Bevormundung um, "
         "spricht man von **Paternalismus**. Bei Kindern kann das Familiengericht eine notwendige Behandlung ermöglichen.",
         "Häufiger ist jedoch das Gegenteil: Die großen Religionen **schützen die Gesundheit**. Im Judentum hat die Erhaltung des Lebens "
-        "Vorrang vor fast allen Geboten; Judentum, katholische Kirche und Islam befreien Kranke vom Fasten; Muslime dürfen im Liegen beten. "
+        "Vorrang vor fast allen Geboten; Judentum, katholische Kirche und Islam befreien Kranke vom Fasten; kranke Muslime dürfen im Sitzen oder Liegen beten. "
         "Nach dem **relationalen Autonomieverständnis** ist auch nicht fremdbestimmt, wer bewusst gemeinsam mit der Familie entscheidet – "
         "problematisch ist Druck gegen den eigenen Willen.",
     ], [("ambivalent", "zwiespältig, doppelwertig"),
