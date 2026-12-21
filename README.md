@@ -7,9 +7,9 @@ Die Seiten werden über GitHub Pages veröffentlicht und über QR-Codes auf den 
   und persönlicher ID per E-Mail; **ohne** Server – daran hat sich nichts geändert)
 - `drainage/` – ILS-Auftrag „Wunddrainagen: Redon- und Robinson-Drainage“ (Lernmodus, 5 Übungen + Abschlussquiz)
 - `me/` – ILS-Auftrag „Materialentfernung und pflegerische Nachsorge“ (Lernmodus, 5 Übungen + Abschlussquiz)
-- `glaube/` – ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung?“ (ETH, ca. 35 Minuten, Pflicht und relevant
-  für die mündliche Zwischenprüfung: Fachtext auf dem AB, am Handy Fall-Check mit freiwilligem ZP-Training und Quiz mit
-  12 Fragen in zufälliger Reihenfolge, keine ILS-Challenge; Inhalte in `tools/glaube_inhalt.py`)
+- `glaube/` – ILS-Auftrag „Glaube als Ressource oder Belastung“ (ETH, nur 3BFP2/1, Pflicht und relevant für die mündliche
+  Zwischenprüfung: zweiseitiger Fachtext auf Pflegias-Niveau auf dem Blatt, am Handy nur ein Lesequiz – 10 von 20 Fragen,
+  aus jeder Gruppe eine, zufällige Reihenfolge, höchstens 2 Fehler; keine ILS-Challenge; Inhalte in `tools/glaube_inhalt.py`)
 - `arbeitsblatt/` – Arbeitsblätter (Word + PDF) und Lehrkraft-Informationen zu den beiden neuen Aufträgen
 - `probe/` – Probe-Auftrag zum Testen der Anmeldung (zeigt alle Aufgabentypen)
 - `lehrkraft/` – Lehrkraft-Übersicht: Wer hat welche Übung erledigt? (mit Passwort, nirgends verlinkt)
@@ -198,11 +198,11 @@ beim Schließen weg. Oben steht eine gelbe Leiste „Vorschau für Lehrkräfte�
 selben Tab auch für die weiteren Seiten (Übungen, Abschlussquiz). Wer einen QR-Code scannt, öffnet einen neuen Tab
 ohne `?vorschau` – für die SuS ändert sich nichts. Die Lehrkraft-Tabelle zeigt in der Vorschau nichts an.
 
-### Glauben einschätzen (ETH, Dezember 2026)
+### Glaube als Ressource oder Belastung (ETH, Dezember 2026)
 
 ```
 python3 tools/glaube_bau.py <version>   # Smartphone-Seiten glaube/… (auch in tools/alles_bauen.py)
-python3 tools/ab_glaube.py              # Arbeitsblatt → arbeitsblatt/ILS_Glauben_einschaetzen_AB.docx/.pdf (QR-Codes mit assets/qr.js, ohne Internet)
+python3 tools/ab_glaube.py              # Fachtext-Blatt (2 Seiten) → arbeitsblatt/ILS_Glauben_einschaetzen_AB.docx/.pdf (QR-Code mit assets/qr.js, ohne Internet)
 node tests/inhalt.test.js glaube
 ```
 

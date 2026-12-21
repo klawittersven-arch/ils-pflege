@@ -45,13 +45,12 @@
   },
   {
     id: 'glaube',
-    titel: 'Glauben einschätzen – Ressource oder Belastung?',
+    titel: 'Glaube als Ressource oder Belastung',
     kurz: 'Glaube',
     pfad: 'glaube/',
     betreff: 'ILS Glaube',
     schritte: [
-      { id: '1', titel: 'Fall-Check: Herr Kowalski', kurz: 'Fall', pfad: 'glaube/1/' },
-      { id: 'quiz', titel: 'Quiz: 12 Fragen zum Fachtext', kurz: 'Quiz', pfad: 'glaube/abschluss/', abschluss: true }
+      { id: 'quiz', titel: 'Lesequiz: 10 Fragen zum Fachtext', kurz: 'Quiz', pfad: 'glaube/abschluss/', abschluss: true }
     ]
   },
   {

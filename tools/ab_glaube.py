@@ -1,13 +1,15 @@
-"""Arbeitsblatt (Fachtext + QR-Codes + freiwilliges ZP-Training) für den ILS-Auftrag „Glauben einschätzen – Ressource oder Belastung?“.
+"""Fachtext (ein DIN-A4-Blatt, Vorder- und Rückseite) für den ILS-Auftrag „Glaube als Ressource oder Belastung“.
 
-ETH, 2. Ausbildungsjahr, ca. 35 Minuten, Pflicht und relevant für die mündliche Zwischenprüfung.
-Neufassung 20.12.2026 nach Svens Rückmeldung: erst ein Fachtext (höchstens zwei Seiten), dann am Handy
-ein Fall-Check (TEAM) und ein Quiz mit 12 Fragen zum ganzen Text. Das ZP-Training ist freiwillig.
-Grundlage: Dossier „Glaube als Ressource oder Belastung“ (Pflegias B1 S. 396–399, 412–419, 468–469, 794–795, 803;
-B2 S. 228–231, 752–753, 862–865; Landeslehrplan CE 04–08; BW-Examen; Merkt u. a. 2014, Modul 8) und der
-ETH-Fragenkatalog der mündlichen ZP 2026/27 (R4–R8).
+ETH, 2. Ausbildungsjahr, nur 3BFP2/1. Pflicht, relevant für die mündliche Zwischenprüfung.
+Fassung 3 (21.12.2026) nach Svens Rückmeldung: ein tiefgehender Fachtext mindestens auf Pflegias-Niveau (Fachsprache,
+keine vereinfachte Sprache) mit Randspalte für Worterklärungen, am Ende der Kasten für die Zwischenprüfung (TEAM) und
+unten auf Seite 2 der QR-Code zum Lesequiz (glaube_inhalt.py).
+Grundlage: Dossier „Glaube als Ressource oder Belastung“ und Nachrecherche 21.12.2026:
+Pflegias B1 S. 80–82 (Prinzipienethik), 396–399, 412–419, 432–435 (Autonomie, Fürsorge), 468–469 (Coping), 794–795
+(Spiritualität nach DGP, spirituelle Begleitung), 803 (Rituale); B2 S. 102, 228–231, 862–865; Merkt u. a. 2014, Modul 8;
+Antonovsky (Salutogenese); Pargament u. a. 2000/2004 (positives und negatives religiöses Coping); Frick/Weber/Borasio (SPIR);
+Pflege-Charta Art. 7; ICN-Ethikkodex 2021; ETH-Fragenkatalog der mündlichen ZP 2026/27 (TEAM).
 Aufruf: python3 tools/ab_glaube.py → arbeitsblatt/ILS_Glauben_einschaetzen_AB.docx (+ .pdf)
-QR-Codes entstehen ohne Internet mit assets/qr.js (Node) und werden mit sharp in PNG umgewandelt.
 """
 import os
 import subprocess
@@ -15,17 +17,21 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from docx_bau import Doc, TABLE_W  # noqa: E402
+from docx_bau import Doc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://klawittersven-arch.github.io/ils-pflege/glaube/"
 KURZ = "klawittersven-arch.github.io/ils-pflege/glaube/"
-MAIL = "Sven.Klawitter@Karoline-Breitinger-Schule.de"
 FRIST = "Sonntag, 17. Januar 2027"
 BUILD = ROOT / "tools/build_glaube"
 PNG = BUILD / "png"
 VORLAGE = ROOT / "tools/vorlage"
 AUS = ROOT / "arbeitsblatt"
+
+GROESSE = float(os.environ.get("GLAUBE_GROESSE", "9.5"))   # Fließtext
+RAND = 8                                                  # Randspalte
+W_TEXT, W_RAND = 7850, 1950
+EINZUG = '<w:ind w:left="230" w:hanging="170"/>'
 
 QR_JS = r"""
 const fs = require('fs'), path = require('path');
@@ -41,9 +47,117 @@ const sharp = require('sharp');
 })();
 """
 
+EINLEITUNG = ("Eine schwere Erkrankung erschüttert nicht nur den Körper. Sie wirft existenzielle Fragen auf: „Warum gerade ich?“, „Welchen Sinn hat mein Leben jetzt noch?“, „Was kommt nach dem Tod?“. Viele "
+              "Menschen suchen Antworten in ihrem Glauben. Pflegefachpersonen müssen deshalb verstehen, wie Glaube die "
+              "Krankheitsbewältigung beeinflusst – stärkend oder belastend.")
+
+# (Überschrift, [Absatz | ("liste", [Punkte])], [(Begriff, Erklärung)] für die Randspalte)
+ABSCHNITTE = [
+    ("1  Religion, Religiosität und Spiritualität", [
+        "**Religion** bezeichnet ein von einer Gemeinschaft getragenes System aus Glaubensinhalten, Ritualen und Regeln, z. B. "
+        "Christentum, Islam oder Judentum. **Religiosität** meint, wie ein einzelner Mensch seinen Glauben tatsächlich lebt – die "
+        "Konfession im Stammblatt sagt darüber wenig aus. **Spiritualität** ist der weiteste Begriff: Die Deutsche Gesellschaft für "
+        "Palliativmedizin (DGP) versteht darunter eine Dimension des menschlichen Lebens, die bewusst oder unbewusst und auch "
+        "unabhängig von institutioneller Religion besteht. Sie umfasst Sinnsuche, Transzendenzerfahrungen, existenzielle Fragen, "
+        "persönliche Werte sowie religiöse Vorstellungen und Praktiken.",
+        "Daraus folgt: **Jeder Mensch hat spirituelle Bedürfnisse** – auch wer keiner Religion angehört. In der Palliative Care stehen "
+        "sie gleichrangig neben physischen, psychischen und sozialen Bedürfnissen. Cicely Saunders, Begründerin der modernen "
+        "Hospizbewegung, prägte dafür den Begriff **„Total Pain“**: Leiden hat immer auch eine spirituelle Dimension.",
+    ], [("Konfession", "Glaubensrichtung, z. B. katholisch, sunnitisch"),
+        ("Transzendenz", "das die Erfahrung Übersteigende, z. B. Gott"),
+        ("existenziell", "das ganze Dasein betreffend"),
+        ("Palliative Care", "Versorgung Schwerstkranker und Sterbender")]),
+
+    ("2  Glaube als Ressource", [
+        "**Ressourcen** sind alle vorhandenen oder aktivierbaren Kräfte, die helfen, gesund zu bleiben oder wieder gesund zu werden. "
+        "**Innere Ressourcen** sind Fähigkeiten und Grundhaltungen wie Hoffnung oder Selbstvertrauen, **äußere Ressourcen** stammen aus "
+        "Umwelt und sozialem Umfeld. Glaube kann beides sein: Gottvertrauen und Gebet wirken von innen, Gemeinde und Seelsorge von außen.",
+        "Aaron Antonovsky fragte in seinem Modell der **Salutogenese** nicht „Was macht krank?“, sondern „Was hält gesund?“. Zentral ist "
+        "das **Kohärenzgefühl** mit den Komponenten **Verstehbarkeit**, **Handhabbarkeit** und **Sinnhaftigkeit** – die wichtigste. Zu den "
+        "**generalisierten Widerstandsressourcen** zählte er neben materiellen und sozialen Faktoren auch Weltanschauung und Religion. "
+        "Ein Glaube, der dem Leiden einen Sinn gibt, stärkt vor allem die Sinnhaftigkeit. Meta-Analysen zeigen einen schwachen positiven "
+        "Zusammenhang zwischen Religiosität bzw. Spiritualität und psychischer Gesundheit – im Durchschnitt, nicht bei jedem Menschen.",
+    ], [("Salutogenese", "lat. salus = Gesundheit; Entstehung und Erhaltung von Gesundheit"),
+        ("Kohärenz", "Zusammenhang, Stimmigkeit"),
+        ("Meta-Analyse", "Studie, die viele Einzelstudien statistisch zusammenfasst")]),
+
+    ("3  Religiöses Coping", [
+        "Nach dem **transaktionalen Stressmodell** von Lazarus entsteht Stress, wenn ein Mensch ein Ereignis als bedrohlich bewertet "
+        "(**primäre Bewertung**) und seine Bewältigungsmöglichkeiten als unzureichend einschätzt (**sekundäre Bewertung**). Das folgende "
+        "**Coping** wirkt auf drei Ebenen – **einstellungs-, emotions- und verhaltensbezogen**. Religiöses Coping erfasst alle drei: Es "
+        "verändert die Bewertung („Ich bin in Gottes Hand“), lindert Angst durch Trost und zeigt sich im Verhalten (Gebet, Rituale).",
+        "Der Religionspsychologe Kenneth **Pargament** unterscheidet **positives** und **negatives religiöses Coping**. Positiv sind etwa "
+        "die wohlwollende religiöse Neudeutung der Situation, die Suche nach spiritueller Unterstützung, die Zusammenarbeit mit Gott "
+        "(„Ich tue meinen Teil, Gott hilft mir“) und die Verbundenheit mit anderen Gläubigen. Negativ sind die Deutung der Krankheit als "
+        "**Strafe Gottes**, das Gefühl, von Gott verlassen zu sein, und Konflikte mit der Glaubensgemeinschaft; ungünstig ist auch, alles "
+        "passiv Gott zu überlassen. In Studien mit schwer kranken Patienten sagte negatives religiöses Coping eine Verschlechterung der "
+        "Gesundheit voraus. Die **Klage** („Warum lässt Gott das zu?“) ist dagegen kein Glaubensverlust: Schon die Klagepsalmen der Bibel "
+        "tragen Verzweiflung vor Gott – Klage kann **adaptiv** sein.",
+    ], [("transaktional", "Stress entsteht im Wechselspiel zwischen Person und Situation"),
+        ("Coping", "engl. to cope = bewältigen"),
+        ("adaptiv", "angepasst, hilfreich (Gegenteil: maladaptiv)"),
+        ("Psalm", "Gebet oder Lied der Bibel, z. B. Psalm 22")]),
+
+    ("4  Wie Menschen Krankheit deuten", [
+        "Neben der medizinischen Beschreibung (**Disease**) hat jeder Mensch eine **subjektive Krankheitstheorie** (**Illness**). "
+        "Religiöse Deutungen sind häufig: Krankheit als **Prüfung**, **Strafe**, **Schicksal**, **Wille Gottes** oder **Aufgabe**. Sie "
+        "beeinflussen das Gesundheitsverhalten: Wer sich bestraft fühlt, fügt sich eher und sucht weniger Hilfe; wer eine Aufgabe sieht, "
+        "schöpft Kraft. Prallen religiöse Deutung und schulmedizinisches Denken unvermittelt aufeinander, sinkt oft die **Adhärenz**.",
+        "Dahinter steht die **Theodizee-Frage**: Wie kann ein guter Gott Leid zulassen? Die Religionen selbst weisen die Deutung als Strafe "
+        "überwiegend zurück. Im Neuen Testament widerspricht Jesus der Annahme, Blindheit sei Folge von Sünde. Im Islam gilt Krankheit als "
+        "**Prüfung**, nicht als göttlicher Zorn; Gläubige sollen um Heilung bitten und medizinische Hilfe annehmen. Erlebt sich ein Mensch "
+        "als bestraft, entspricht das daher oft nicht der Lehre seiner Religion – ein Gespräch mit der Seelsorge kann entlasten.",
+    ], [("Adhärenz", "Therapietreue: Der Mensch hält die gemeinsam vereinbarte Behandlung ein"),
+        ("Theodizee", "griech. theos = Gott, dike = Gerechtigkeit"),
+        ("Neues Testament", "zweiter Teil der Bibel (hier: Johannes 9)")]),
+
+    ("5  Wenn Glaube belastet", [
+        "Glaube ist **ambivalent**: Dieselbe Religion kann Halt geben oder Angst machen. Belastend wird er vor allem durch ein "
+        "**strafendes Gottesbild**, das Angst, Schuld und Scham erzeugt, durch **spirituellen Schmerz** (spiritual distress), wenn sich "
+        "ein Mensch von Gott verlassen fühlt und Sinn und Hoffnung zerbrechen, durch **Druck** von Familie oder Gemeinde und wenn "
+        "Überzeugungen zur **Ablehnung einer notwendigen Behandlung** führen.",
+        "Bekannt ist die Ablehnung von Bluttransfusionen durch Zeugen Jehovas. Ein einwilligungsfähiger Erwachsener darf "
+        "jede Behandlung ablehnen, auch eine lebensrettende; eine Transfusion gegen seinen Willen wäre Körperverletzung. Hier stehen die "
+        "Prinzipien **Recht auf Autonomie** und **Fürsorge** nach Beauchamp und Childress in Spannung; schlägt Fürsorge in Bevormundung um, "
+        "spricht man von **Paternalismus**. Bei Kindern kann das Familiengericht eine notwendige Behandlung ermöglichen.",
+        "Häufiger ist jedoch das Gegenteil: Die großen Religionen **schützen die Gesundheit**. Im Judentum hat die Erhaltung des Lebens "
+        "Vorrang vor fast allen Geboten; Judentum, katholische Kirche und Islam befreien Kranke vom Fasten; Muslime dürfen im Liegen beten. "
+        "Nach dem **relationalen Autonomieverständnis** ist auch nicht fremdbestimmt, wer bewusst gemeinsam mit der Familie entscheidet – "
+        "problematisch ist Druck gegen den eigenen Willen.",
+    ], [("ambivalent", "zwiespältig, doppelwertig"),
+        ("einwilligungsfähig", "kann Bedeutung und Tragweite einer Entscheidung erfassen"),
+        ("Paternalismus", "lat. pater = Vater; Bevormundung „zum Wohl“ des anderen"),
+        ("relational", "auf Beziehungen bezogen")]),
+
+    ("6  Pflegerisches Handeln: Spiritual Care", [
+        "**Spiritual Care** ist Aufgabe aller Gesundheitsberufe, nicht allein der Seelsorge. Das Prinzip der Schadensvermeidung umfasst "
+        "auch den spirituellen Bereich; der **ICN-Ethikkodex** verpflichtet zur Achtung spiritueller Überzeugungen, und nach **Artikel 7 "
+        "der Pflege-Charta** hat jeder pflegebedürftige Mensch das Recht, seine Religion auszuüben. Leininger zählt im Sunrise-Modell der "
+        "transkulturellen Pflege religiöse und spirituelle Faktoren zu den Einflüssen auf Gesundheit. Kulturbezogene Checklisten bergen "
+        "aber die Gefahr der **Stereotypisierung**: Aus der Konfession folgt nicht, wie ein Mensch glaubt – individuell erfragen statt zuschreiben.",
+        ("liste", [
+            "**Erfassen:** in Pflegeanamnese, Biografie und SIS (Themenfeld „Leben in sozialen Beziehungen“). Eine Struktur bietet die "
+            "spirituelle Anamnese **SPIR** nach Frick, Weber und Borasio: **S**piritualität („Würden Sie sich als gläubig bezeichnen?“), "
+            "**P**latz in einer Gemeinschaft, **I**ntegration ins Krankheitserleben, **R**olle der Behandelnden („Wie sollen wir damit umgehen?“).",
+            "**Haltung:** offen und wertschätzend; nicht missionieren – auch in kirchlichen Einrichtungen dürfen christliche Werte niemandem "
+            "aufgezwungen werden; Mehrdeutiges aushalten (Ambiguitätstoleranz). Begleiten heißt zuhören und Fragen mit aushalten, nicht Antworten geben.",
+            "**Stärken:** Rituale ermöglichen (Gebet, Segen, Beichte, Krankensalbung, Koranrezitation) – sie geben wie ein Geländer "
+            "Halt, Struktur und Orientierung; religiöse Gegenstände in Reichweite, Ruhezeiten und Gottesdienst einplanen.",
+            "**Bei Belastung:** zuhören, nicht abwerten, Seelsorgerin, Pfarrer oder Imam einbeziehen; droht durch Therapieverzicht Schaden, "
+            "die Ärztin informieren und die Einwilligungsfähigkeit beachten.",
+        ]),
+    ], [("ICN", "International Council of Nurses, Weltbund der Pflegefachpersonen"),
+        ("transkulturell", "über Kulturgrenzen hinweg"),
+        ("Stereotyp", "vereinfachtes, verallgemeinerndes Bild einer Gruppe"),
+        ("SIS", "Strukturierte Informationssammlung"),
+        ("Ambiguitätstoleranz", "lat. ambiguitas = Mehrdeutigkeit")]),
+]
+
+TEAM = [("T – Trost", "Gibt er Trost und Kraft?"), ("E – Entscheidung", "Entscheidet der Mensch selbst?"),
+        ("A – Angst", "Macht er Angst oder Schuld?"), ("M – Medizin", "Passt er zur medizinischen Behandlung?")]
+
 
 def qr_codes(teile):
-    """Erzeugt für jeden Teil der Adresse einen QR-Code (PNG) und gibt die Pfade zurück."""
     PNG.mkdir(parents=True, exist_ok=True)
     skript = BUILD / "qr.cjs"
     skript.write_text(QR_JS, encoding="utf-8")
@@ -54,179 +168,72 @@ def qr_codes(teile):
     return {t: PNG / n for t, n in namen.items()}
 
 
-def schreiblinien(d, zeilen):
-    """Schreibplatz wie in Svens AB: lange Unterstriche in 16 pt, einfacher Zeilenabstand, ein Absatz.
-    Je Zeile 56 Unterstriche (Calibri 16 pt ≈ 446 pt von 453 pt Satzbreite), getrennt durch ein Leerzeichen –
-    so bricht der Absatz in Word und in LibreOffice an derselben Stelle um."""
-    # direkt als Lauf (d.runs würde „__…__“ als Kursiv-Markierung lesen)
-    return f'<w:p>{d.ppr(60, 60)}{d._run(" ".join(["_" * 56] * zeilen), 16, False, False, "000000")}</w:p>'
+def text_zelle(d, titel, teile):
+    x = d.p_xml(titel, size=11, bold=True, before=30, after=20, color="1F3864")
+    for t in teile:
+        if isinstance(t, tuple):
+            for punkt in t[1]:
+                x += f'<w:p>{d.ppr(0, 20, ind=EINZUG, align="both")}{d.runs("▪ ", GROESSE, color="1F3864")}{d.runs(punkt, GROESSE)}</w:p>'
+        else:
+            x += d.p_xml(t, size=GROESSE, after=40, align="both")
+    return x
 
 
-def fachtext(d):
-    """Der Fachtext (Seite 2–3). Einfache Sprache, Sie-Form, Fachbegriffe nach Pflegias."""
-    d.h1("Fachtext: Glaube in der Pflege – Kraftquelle oder Last?", page_break=True)
-    d.p("Was hilft Ihnen, wenn es Ihnen richtig schlecht geht? Manche sagen: meine Familie. Andere sagen: Musik, Sport "
-        "oder ein Spaziergang. Viele Menschen sagen auch: **mein Glaube**. Pflegefachpersonen wollen wissen, was einem "
-        "Menschen hilft – und ob ihm sein Glaube hilft oder schadet.", after=60)
-
-    d.h2("1  Glaube als Ressource", before=100)
-    d.p("**Ressourcen** sind alle Kräfte, die einem Menschen helfen, gesund zu bleiben oder wieder gesund zu werden. "
-        "**Innere Ressourcen** liegen im Menschen selbst, z. B. Hoffnung, Mut oder Vertrauen. **Äußere Ressourcen** kommen "
-        "aus seinem Umfeld, z. B. Familie, Freunde oder die Hausärztin. Der Glaube kann beides sein: Das Vertrauen auf Gott "
-        "ist eine innere Ressource. Die Gemeinde und der Besuch von Pfarrerin oder Imam sind äußere Ressourcen. "
-        "Pflegefachpersonen erfassen Ressourcen in der Pflegeanamnese und nutzen sie in der Pflegeplanung.", after=60)
-
-    d.h2("2  Hilfe oder Last? Die drei Ebenen der Bewältigung", before=100)
-    d.p("Wer krank wird, muss mit der Krankheit fertig werden. Das Fachwort dafür ist **Bewältigung** (Coping). "
-        "Sie geschieht auf drei Ebenen: Einstellung, Gefühle und Verhalten. Auf jeder Ebene kann der Glaube helfen – oder belasten:", after=60, keep=True)
-    w = [1700, 3680, 3680]
-    kopf = "".join(d.cell(d.p_xml(t, bold=True, size=10, keep=True), b, f) for t, b, f in
-                   zip(["Ebene", "So hilft der Glaube 💪", "So belastet der Glaube ⚠️"], w, ["D9E2F3", "E2F0D9", "FDECEA"]))
-    zeilen = [
-        ("Einstellung (Denken)", "Der Mensch deutet seine Lage hoffnungsvoll: „Gott ist bei mir. Ich bin nicht allein.“",
-         "Er deutet seine Krankheit als **Strafe Gottes**. Diese Deutung beeinflusst, ob er Hilfe und Behandlung annimmt."),
-        ("Gefühle (Fühlen)", "Er findet **Trost**, Ruhe, Geborgenheit und Hoffnung.",
-         "Er hat **Angst** vor Gott oder starke **Schuldgefühle**."),
-        ("Verhalten (Handeln)", "Er betet, zündet eine Kerze an, hört einen Gottesdienst oder bekommt Besuch aus seiner Gemeinde.",
-         "Er lässt Medikamente weg, weil er nur auf Gott vertraut. Oder er tut etwas nur, weil Familie oder Gemeinde **Druck** machen."),
-    ]
-    reihen = [kopf] + ["".join([d.cell(d.p_xml(a, bold=True, size=10), w[0], "FFFFFF", "center"),
-                                d.cell(d.p_xml(b, size=10), w[1], "FFFFFF", "center"),
-                                d.cell(d.p_xml(c, size=10), w[2], "FFFFFF", "center")]) for a, b, c in zeilen]
-    d.add(d.table_xml(reihen, w, "8EAADB", 6, header_row=True))
-    d.p("Rituale wie Gebet, Segen oder eine Kerze geben Halt – wie ein Geländer an der Treppe. Wie Beten auf Körper und "
-        "Seele wirkt und welche Gottesbilder Angst machen können, wissen Sie schon aus dem ersten Ausbildungsjahr.",
-        size=10, before=60, after=60)
-
-    d.h2("3  Glaube und Medizin – meistens kein Widerspruch", before=100)
-    d.p("Die großen Religionen schützen die Gesundheit. Im **Judentum** geht das Leben vor: Gebote dürfen ausgesetzt werden, "
-        "wenn es medizinisch nötig ist. Im **Islam**, im Judentum und in der **katholischen Kirche** müssen kranke Menschen "
-        "nicht fasten. Muslime dürfen im Liegen beten, wenn sie nicht aufstehen können. Will ein Mensch trotzdem etwas tun, das seiner "
-        "Gesundheit schadet, beraten Pflegende ihn, informieren die Ärztin und bieten auf Wunsch ein Gespräch mit Pfarrerin "
-        "oder Imam an. Die Entscheidung trifft der Mensch selbst.", after=60)
-
-    d.h2("4  Genau hinschauen", before=100)
-    d.add(d.list_xml([
-        "**Nicht vom Etikett ausgehen:** „Katholisch“ im Stammblatt sagt nicht, was ein Mensch glaubt und braucht. Fragen Sie nach.",
-        "**Klagen ist erlaubt:** „Warum gerade ich?“ – so fragen auch gläubige Menschen. Schon die Bibel kennt Klagegebete. "
-        "Eine Belastung ist es erst, wenn Angst und Schuld bleiben.",
-        "**Mitentscheiden ist kein Druck:** Wer seine Familie bewusst mitentscheiden lässt, hat selbst entschieden. "
-        "Druck ist es, wenn andere gegen seinen Willen bestimmen.",
-        "**Oft ist es beides:** Der Glaube kann trösten und zugleich Angst machen. Prüfen Sie deshalb alle vier Fragen (Abschnitt 7).",
-    ], "bullet"))
-
-    d.h2("5  Was Pflegende tun", before=140)
-    d.add(d.list_xml([
-        "**Haltung:** offen und wertschätzend – egal, ob Sie selbst glauben. Sie drängen niemandem Ihre Meinung auf.",
-        "**Erfassen:** Konfession, Gewohnheiten und Wünsche in Pflegeanamnese, Biografie und SIS (Themenfeld „Leben in "
-        "sozialen Beziehungen“). Fragen Sie z. B.: „Was gibt Ihnen Kraft?“ oder „Welche Rituale sind Ihnen wichtig?“",
-        "**Stärken:** Ruhe und Zeit zum Beten einplanen, religiöse Gegenstände in Reichweite legen (z. B. Kreuz, Rosenkranz, "
-        "Koran), Seelsorge oder Imam anbieten, den Gottesdienst ermöglichen.",
-        "**Bei Belastung:** zuhören und aushalten, den Glauben nicht abwerten, nicht streiten, Seelsorge anbieten, im Team "
-        "besprechen. Ist die Gesundheit in Gefahr, informieren Sie die Ärztin.",
-        "**Recht:** Nach der Pflege-Charta (Artikel 7) darf jeder pflegebedürftige Mensch seine Religion ausüben.",
-    ], "bullet"))
-
-    d.h2("6  Und Menschen ohne Religion?", before=140)
-    d.p("Auch wer nicht religiös ist, sucht Sinn und Halt. Man nennt das **Spiritualität**. Fragen Sie: „Was gibt Ihnen "
-        "Trost und Kraft?“ Das können z. B. die Familie, Musik, die Natur oder ein Haustier sein – auch das sind Ressourcen.",
-        after=60)
-
-    d.h2("7  Das Werkzeug: die vier Fragen (TEAM)", before=100)
-    d.p("Mit vier Fragen schätzen Pflegefachpersonen ein, ob der Glaube eher eine **Ressource** oder eine **Belastung** ist. "
-        "Das Merkwort heißt **TEAM**:", after=60, keep=True)
-    w2 = [2500, 3280, 3280]
-    kopf = "".join(d.cell(d.p_xml(t, bold=True, size=10, keep=True), b, f) for t, b, f in
-                   zip(["Die Frage", "Ressource, wenn …", "Belastung, wenn …"], w2, ["D9E2F3", "E2F0D9", "FDECEA"]))
-    team = [
-        ("T – Trost", "Gibt er Trost und Kraft?", "er beruhigt und Hoffnung gibt", "er keinen Halt mehr gibt"),
-        ("E – Entscheidung", "Entscheidet der Mensch selbst?", "er den Glauben frei lebt", "andere gegen seinen Willen Druck machen"),
-        ("A – Angst", "Macht er Angst oder Schuld?", "er Angst nimmt, z. B. vor dem Sterben", "er Angst vor Strafe oder Schuldgefühle macht"),
-        ("M – Medizin", "Passt er zur medizinischen Behandlung?", "Glaube und Behandlung zusammenpassen",
-         "er von Medikamenten oder der Ärztin abhält"),
-    ]
-    reihen = [kopf] + ["".join([d.cell(d.p_xml(f"**{a}**: {b}", size=10), w2[0], "FFFFFF", "center"),
-                                d.cell(d.p_xml(c, size=10), w2[1], "FFFFFF", "center"),
-                                d.cell(d.p_xml(e, size=10), w2[2], "FFFFFF", "center")]) for a, b, c, e in team]
-    d.add(d.table_xml(reihen, w2, "8EAADB", 6, header_row=True))
-    d.p("Vier der acht Prüffragen aus „Heilmittel oder Rauschgift?“ stecken darin: Zweck (T), Abhängigkeit (E), "
-        "Nebenwirkungen (A), Wechselwirkungen (M).", size=9, color="404040", before=40, after=60)
-    zp = (d.p_xml("❗ So antworten Sie in der mündlichen Zwischenprüfung", bold=True, after=20, keep=True)
-          + d.p_xml("Die Prüferin sagt nicht „TEAM“. Sie fragt z. B.: „Beurteilen Sie mit einer der vier Fragen, ob der Glaube für "
-                    "Frau … eine Ressource oder eine Belastung ist.“ Volle Punkte: **Urteil** + **passende Frage** + **Begründung aus dem Fall**.",
-                    size=10, after=20, keep=True)
-          + d.p_xml("__Beispiel:__ „Für Herrn L. ist der Glaube eher eine **Ressource**. Er gibt ihm **Trost und Kraft (T)**: "
-                    "Nach dem Rosenkranz schläft er ruhig ein.“", size=10, after=0))
-    d.box(zp, fill="FFF4E8", border_color="B4572A", border_sz=8)
-    d.p("**Wortspeicher:** Ressource = Kraftquelle · bewältigen = mit etwas fertig werden · Seelsorge = Begleitung durch "
-        "Pfarrerin, Pfarrer, Imam oder Seelsorgerin · abwerten = schlechtmachen · Spiritualität = Suche nach Sinn und Halt",
-        size=9, before=60)
+def rand_zelle(d, eintraege):
+    x = d.p_xml("", size=4, before=120)
+    for begriff, erklaerung in eintraege:
+        x += d.p_xml(f"**{begriff}**", size=RAND, after=0, color="1F3864")
+        x += d.p_xml(erklaerung, size=RAND, after=60, color="404040")
+    return x
 
 
 def build():
-    qr = qr_codes(["", "1/", "abschluss/"])
+    qr = qr_codes([""])
     d = Doc(VORLAGE / "ab_vorlage_kbs.docx", BUILD / "docx")
     d.header_replace = {
-        "3BFP2 | KB I | Lo / ": "3BFP2 | ETH | ",
-        "Themenblock I – Thema: Diabetes mellitus · Regelkreis &amp; sicheres Handeln": "Themenblock 2 – Krise und Glaube · ILS Glauben einschätzen",
+        "3BFP2 | KB I | Lo / ": "3BFP2/1 | ETH | ",
+        "Themenblock I – Thema: Diabetes mellitus · Regelkreis &amp; sicheres Handeln": "Themenblock 2 – Krise und Glaube · ILS-Fachtext",
     }
+    d.add(d.p_xml("Glaube als Ressource oder Belastung – religiöse Krankheitsbewältigung",
+                  size=14.5, bold=True, after=30, keep=True))
+    d.add(d.p_xml(EINLEITUNG, size=GROESSE, italic=True, after=40, align="both"))
 
-    # ================================================================ Seite 1: Start
-    d.h1("ILS-Auftrag: Glauben einschätzen – Ressource oder Belastung?")
-    wichtig = (d.p_xml("❗ Wichtig: Dieser ILS-Auftrag ist Pflicht.", bold=True, size=12, after=40, keep=True)
-               + d.p_xml(f"Die Inhalte kommen in der **mündlichen Zwischenprüfung** dran. Bitte bearbeiten Sie den Auftrag "
-                         f"bis **{FRIST}**. Ihre Lehrkraft sieht in der App, wer fertig ist.", after=0))
-    d.box(wichtig, fill="FDECEA", border_color="C00000", border_sz=12)
-    d.box(
-        d.p_xml("So bearbeiten Sie diesen ILS-Auftrag (ca. 35 Minuten)", bold=True, after=60)
-        + d.list_xml([
-            "Scannen Sie den QR-Code **Start** und melden Sie sich an: Klasse antippen, Namen antippen, Geburtstag. "
-            "Haben Sie sich schon bei einem anderen ILS angemeldet, sind Sie auf dem gleichen Handy noch angemeldet.",
-            "Lesen Sie den **Fachtext** (Seite 2 und 3) gründlich. Markieren Sie, was Ihnen wichtig ist.",
-            "Machen Sie am Handy den **Fall-Check**: Sie prüfen einen Fall mit den vier Fragen.",
-            "Zum Schluss machen Sie das **Quiz** mit 12 Fragen zum ganzen Fachtext. "
-            "Es wird erst freigeschaltet, wenn der Fall-Check erledigt ist.",
-            "**Freiwillig:** Im ZP-Training (Seite 4) schreiben Sie eine Prüfungsantwort selbst.",
-        ], "decimal")
-        + d.p_xml("**Erst lesen, dann tippen:** Bei zu vielen Fehlern gibt es eine Lesepause und neue Aufgaben. "
-                  "Ihr Zwischenstand bleibt gespeichert, auch wenn Sie das Handy weglegen.", size=10, before=60)
-    )
-    d.qr_task(qr[""], "Start: Anmelden und Übersicht", ["Hier sehen Sie auch jederzeit, was Sie schon erledigt haben."], KURZ)
-    d.qr_task(qr["1/"], "Fall-Check: Herr Kowalski",
-              ["Nach dem Lesen: ein Fall, Schritt für Schritt mit den vier Fragen geprüft (ca. 10 Minuten)."], f"{KURZ}1/")
-    d.qr_task(qr["abschluss/"], "Quiz: 12 Fragen zum Fachtext",
-              ["Höchstens 3 Fehler. Wird freigeschaltet, wenn der Fall-Check erledigt ist."], f"{KURZ}abschluss/")
-    d.p("**Lernziele:** Nach diesem ILS-Auftrag können Sie …", after=40, keep=True)
-    d.bullets([
-        "erklären, wie der Glaube einem Menschen helfen und wie er ihn belasten kann,",
-        "mit den vier Fragen (TEAM) beurteilen, ob der Glaube eher eine Ressource oder eine Belastung ist,",
-        "beschreiben, was Pflegende tun – wenn der Glaube hilft und wenn er belastet.",
-    ])
+    rand_rahmen = '<w:left w:val="single" w:sz="6" w:space="0" w:color="8EAADB"/>'
+    reihen = ["".join([d.cell(text_zelle(d, titel, teile), W_TEXT, margins=(0, 0, 0, 160)),
+                       d.cell(rand_zelle(d, rand), W_RAND, fill="F2F5FA", borders=rand_rahmen, margins=(0, 120, 0, 80))])
+              for titel, teile, rand in ABSCHNITTE]
+    d.add(d.table_xml(reihen, [W_TEXT, W_RAND], "FFFFFF", 0, cant_split=False))
 
-    # ================================================================ Seite 2–3: Fachtext
-    fachtext(d)
+    # ---------------- Kasten Zwischenprüfung (TEAM)
+    w = [2395] * 4
+    zeile = "".join(d.cell(d.p_xml(f"**{a}:** {b}", size=9.5), w[i], "FFFFFF") for i, (a, b) in enumerate(TEAM))
+    kasten = (d.p_xml("❗ Für die mündliche Zwischenprüfung: Ob Glaube eher Ressource oder Belastung ist, prüfen Sie mit vier Fragen (TEAM):",
+                      bold=True, size=10, after=40, keep=True)
+              + d.table_xml([zeile], w, "E3B48F", 4)
+              + d.p_xml("Antworten Sie mit **Urteil + passender Frage + Begründung aus dem Fall**, z. B.: „Für Herrn L. ist der Glaube eher "
+                        "eine Ressource. Er gibt ihm Trost und Kraft (T): Nach dem Rosenkranz schläft er ruhig ein.“ Ohne Religion fragen "
+                        "Sie: „Was gibt Ihnen Trost und Kraft?“", size=GROESSE, before=40, after=0, align="both"))
+    d.add(d.p_xml("", size=2, after=0))
+    d.add(d.table_xml([d.cell(kasten, 9800, "FFF4E8")], [9800], "B4572A", 8, cant_split=True))
+    d.add(d.p_xml("", size=4, after=0))
 
-    # ================================================================ Seite 4: freiwillig
-    d.h1("Freiwillig: ZP-Training", page_break=True)
-    kasten = (f'<w:p>{d.ppr(0, 40, keep=True)}{d.image_run(VORLAGE / "icon_stift.png", 0.55)}{d.runs("  ZP-Training (freiwillig)", bold=True)}</w:p>'
-              + d.p_xml("Die Prüferin fragt: „Beurteilen Sie mit einer der vier Fragen, ob der Glaube für Frau / Herrn … eher eine "
-                        "Ressource oder eine Belastung ist.“", after=40, keep=True)
-              + d.p_xml("Denken Sie an einen Menschen aus Ihrem Praxiseinsatz (nur mit Anfangsbuchstaben, z. B. Frau M.). "
-                        "**Beurteilen Sie** mit einer der vier Fragen, ob der Glaube für ihn eher eine **Ressource** oder eine "
-                        "**Belastung** ist. Begründen Sie mit einem Beispiel aus seinem Alltag. "
-                        "(Keine Religion? Was gibt ihm Trost und Kraft?)", after=40, keep=True)
-              + d.p_xml("Schreiben Sie 2–3 Sätze. Am Ende des Fall-Checks können Sie am Handy mit einer Musterantwort vergleichen.",
-                        size=9, color="404040", after=0, keep=True))
-    d.add(d.table_xml([d.cell(kasten, TABLE_W, "FFF4E8")], [TABLE_W], "B4572A", 8, cant_split=True))
-    d.add(schreiblinien(d, 20))
-    d.p(f"**Rückmeldung gewünscht?** Schicken Sie ein Foto Ihrer Antwort an **{MAIL}** "
-        f"mit dem Betreff **„ILS Glaube“** (freiwillig).", size=10, before=80)
-    d.p("**Tipp:** In der Zwischenprüfung fragt die Prüferin nach dem Menschen aus Ihrer **praktischen Prüfung**. "
-        "Achten Sie dort auch darauf, welche Rolle der Glaube für ihn spielt.", size=10)
+    # ---------------- QR-Kasten unten auf Seite 2
+    links = f'<w:p>{d.ppr(0, 0, align="center")}{d.image_run(qr[""], 1.9, descr=KURZ)}</w:p>'
+    rechts = (d.p_xml("📱 Pflicht: Lesequiz zu diesem Text", bold=True, size=10.5, after=30)
+              + d.p_xml(f"Bis **{FRIST}**: QR-Code scannen, anmelden (Klasse, Name, Geburtstag), 10 Fragen zum Text beantworten – "
+                        "**höchstens 2 Fehler**, sonst Lesepause und neue Fragen. Ihre Lehrkraft sieht in der App, wer fertig ist.",
+                        size=9.5, after=20, align="both")
+              + d.p_xml(KURZ, size=8, color="595959", after=30)
+              + d.p_xml("Quellen: Pflegias Bd. 1 und 2 (Cornelsen); Antonovsky (1997); Pargament u. a. (2000, 2004); Frick, Weber, Borasio "
+                        "(SPIR); DGP; Pflege-Charta; ICN-Ethikkodex (2021); Merkt u. a. (2014); Arbeitsbuch Pflege (Europa-Lehrmittel 2025); "
+                        "Prüfung Pflegefachperson – mündlich und praktisch (Elsevier).", size=6, color="7F7F7F"))
+    d.add(d.table_xml(["".join([d.cell(links, 1450, "FFFFFF", "center"), d.cell(rechts, 8350, "FDECEA", "center")])],
+                      [1450, 8350], "C00000", 8))
+
 
     fuss = d.work / "word/footer1.xml"
     fuss.write_text(fuss.read_text(encoding="utf-8").replace("KB I · Regelkreis &amp; sicheres Handeln · Seite ",
-                                                             "ILS Glauben einschätzen · Seite "), encoding="utf-8")
+                                                             "ILS Glaube – Fachtext · Seite "), encoding="utf-8")
     AUS.mkdir(exist_ok=True)
     out = d.save(AUS / "ILS_Glauben_einschaetzen_AB.docx")
     print("geschrieben:", out)
